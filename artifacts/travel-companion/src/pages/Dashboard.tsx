@@ -58,16 +58,17 @@ const topAttractions = [
   { name: "Meiji Shrine", category: "Nature & Spiritual", rating: 4.7, time: "1-2 hrs", emoji: "🌲" },
 ];
 
-export default function Dashboard() {
+export default function Dashboard({ tripId = "1" }: { tripId?: string }) {
   const [shareOpen, setShareOpen] = useState(false);
-  const { data: tripData } = useGetTrip(1, { query: { retry: false } });
-  const { data: activitiesData } = useGetTripActivities(1, { query: { retry: false } });
+  const numericTripId = parseInt(tripId, 10) || 1;
+  const { data: tripData } = useGetTrip(numericTripId, { query: { retry: false } });
+  const { data: activitiesData } = useGetTripActivities(numericTripId, { query: { retry: false } });
 
   const trip = tripData || mockTrip;
   const activities = activitiesData || mockActivities;
 
   return (
-    <AppLayout>
+    <AppLayout tripId={tripId}>
       <div className="flex flex-col gap-6 p-6">
 
         {/* Hero Card */}
@@ -180,7 +181,7 @@ export default function Dashboard() {
 
         {/* Quick Actions */}
         <div className="grid grid-cols-2 gap-3">
-          <Link href="/currency" className="group">
+          <Link href={`/trip/${tripId}/currency`} className="group">
             <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-primary/30">
               <CardContent className="p-4 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
@@ -190,7 +191,7 @@ export default function Dashboard() {
               </CardContent>
             </Card>
           </Link>
-          <Link href="/documents" className="group">
+          <Link href={`/trip/${tripId}/documents`} className="group">
             <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-primary/30">
               <CardContent className="p-4 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
@@ -200,7 +201,7 @@ export default function Dashboard() {
               </CardContent>
             </Card>
           </Link>
-          <Link href="/safety" className="group">
+          <Link href={`/trip/${tripId}/safety`} className="group">
             <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-success/30">
               <CardContent className="p-4 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-success/10 flex items-center justify-center text-success group-hover:scale-110 transition-transform">
@@ -210,7 +211,7 @@ export default function Dashboard() {
               </CardContent>
             </Card>
           </Link>
-          <Link href="/chat" className="group">
+          <Link href={`/trip/${tripId}/chat`} className="group">
             <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-violet-500/30">
               <CardContent className="p-4 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-violet-500/10 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform">

@@ -15,7 +15,7 @@ interface Message {
   componentType?: 'restaurant' | 'safety';
 }
 
-export default function Chat() {
+export default function Chat({ tripId = "1" }: { tripId?: string }) {
   const [input, setInput] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
@@ -86,7 +86,7 @@ export default function Chat() {
   ];
 
   return (
-    <AppLayout>
+    <AppLayout tripId={tripId}>
       <div className="flex flex-col h-full bg-background relative">
         {/* Chat Header inside scroll area but sticks top */}
         <div className="sticky top-0 z-20 bg-background/90 backdrop-blur-xl border-b border-white/5 py-3 px-6 flex items-center gap-3">

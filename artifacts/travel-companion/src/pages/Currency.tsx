@@ -6,7 +6,7 @@ import { ArrowRightLeft, TrendingDown, Star, Utensils, CarTaxiFront, Coffee, Sho
 import { useConvertCurrency } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
 
-export default function Currency() {
+export default function Currency({ tripId = "1" }: { tripId?: string }) {
   const [amount, setAmount] = useState<string>("1250");
   const [isReversed, setIsReversed] = useState(false);
 
@@ -48,7 +48,7 @@ export default function Currency() {
   ];
 
   return (
-    <AppLayout>
+    <AppLayout tripId={tripId}>
       <div className="p-6 space-y-8 pb-32">
         <div>
           <h2 className="text-2xl font-display font-bold text-white mb-2">Currency Converter</h2>

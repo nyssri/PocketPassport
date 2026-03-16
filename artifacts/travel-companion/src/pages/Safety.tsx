@@ -16,6 +16,10 @@ interface Neighborhood {
   color: string;
 }
 
+interface SafetyProps {
+  tripId?: string;
+}
+
 const neighborhoods: Neighborhood[] = [
   {
     name: "Shibuya / Harajuku",
@@ -81,9 +85,9 @@ const emergencyContacts = [
   { label: "Embassy (US)", number: "03-3224-5000", icon: "🏛" },
 ];
 
-export default function Safety() {
+export default function Safety({ tripId = "1" }: SafetyProps) {
   return (
-    <AppLayout>
+    <AppLayout tripId={tripId}>
       <div className="p-6 pb-32 space-y-8">
         <div>
           <h2 className="text-2xl font-display font-bold text-white mb-1">Safety & Neighborhoods</h2>

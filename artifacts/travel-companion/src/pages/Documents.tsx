@@ -18,13 +18,14 @@ interface Document {
   statusType?: string;
 }
 
-export default function Documents() {
+export default function Documents({ tripId = "1" }: { tripId?: string }) {
+  const numericTripId = parseInt(tripId, 10) || 1;
   const queryClient = useQueryClient();
-  const { data: documents = [], isLoading } = useGetTripDocuments(1);
+  const { data: documents = [], isLoading } = useGetTripDocuments(numericTripId);
   const { mutate: updateDoc } = useUpdateDocument({
     mutation: {
       onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["/api/trips/1/documents"] });
+        queryClient.invalidateQueries({ queryKey: [`/api/trips/${numericTripId}/documents`] });
       },
     },
   });
@@ -32,7 +33,7 @@ export default function Documents() {
   const toggleDoc = (doc: Document) => {
     const newCompleted = !doc.completed;
     updateDoc({
-      tripId: 1,
+      tripId: numericTripId,
       documentId: doc.id,
       data: {
         completed: newCompleted,
@@ -82,7 +83,7 @@ export default function Documents() {
 
   if (isLoading) {
     return (
-      <AppLayout>
+      <AppLayout tripId={tripId}>
         <div className="flex items-center justify-center h-full">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
         </div>
@@ -91,7 +92,7 @@ export default function Documents() {
   }
 
   return (
-    <AppLayout>
+    <AppLayout tripId={tripId}>
       <div className="p-6 pb-32">
         <div className="mb-8">
           <h2 className="text-2xl font-display font-bold text-white mb-1">Pre-Trip Checklist</h2>

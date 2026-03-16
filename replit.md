@@ -62,13 +62,14 @@ React + Vite frontend for the Travel Companion app. Mobile-first dark theme desi
 - Success: `#4ade80` (green), Warning: `#fbbf24` (amber)
 - Fonts: Roboto + Noto Sans
 
-**6 Screens:**
-1. **Dashboard** (`/`) — Trip hero card with share button, progress bar, weather + clothing recommendations, 4 quick actions (Currency, Documents, Safety, AI Expert), Top Attractions carousel, upcoming activities timeline
-2. **AI Chat** (`/chat`) — Conversational Local Expert with rich keyword-matching responses for restaurants, dietary needs (vegetarian/vegan/halal/gluten-free), accommodations, safety, attractions, weather/clothing, customs/etiquette, currency, and transportation
-3. **Documents** (`/documents`) — Pre-trip checklist fetched from DB, toggleable checkboxes via PATCH API
-4. **Currency** (`/currency`) — Currency converter using GET `/api/currency/convert`, swap direction, quick favorites
-5. **Magazine** (`/magazine`) — Auto-generated travel magazine preview with AI-generated cover images
-6. **Safety** (`/safety`) — Neighborhood safety guide with ratings, accommodation recommendations by area/budget, cautionary areas, and emergency contacts
+**7 Screens (trip-aware routing):**
+1. **Landing** (`/`) — Trip planning wizard: destination search, popular destinations grid, date/travelers selection, travel style picker (6 styles, pick up to 3), budget selector, trip summary. Also shows "Your Trips" list with existing trip cards and progress bars.
+2. **Dashboard** (`/trip/:id`) — Trip hero card with share button, progress bar, weather + clothing recommendations, 4 quick actions (Currency, Documents, Safety, AI Expert), Top Attractions carousel, upcoming activities timeline
+3. **AI Chat** (`/trip/:id/chat`) — Conversational Local Expert with rich keyword-matching responses for restaurants, dietary needs (vegetarian/vegan/halal/gluten-free), accommodations, safety, attractions, weather/clothing, customs/etiquette, currency, and transportation
+4. **Documents** (`/trip/:id/documents`) — Pre-trip checklist fetched from DB, toggleable checkboxes via PATCH API
+5. **Currency** (`/trip/:id/currency`) — Currency converter using GET `/api/currency/convert`, swap direction, quick favorites
+6. **Magazine** (`/trip/:id/magazine`) — Auto-generated travel magazine preview with AI-generated cover images
+7. **Safety** (`/trip/:id/safety`) — Neighborhood safety guide with ratings, accommodation recommendations by area/budget, cautionary areas, and emergency contacts
 
 **Key dependencies:** React Query (via `@workspace/api-client-react`), Framer Motion, Wouter, Lucide icons, clsx, tailwind-merge, date-fns
 

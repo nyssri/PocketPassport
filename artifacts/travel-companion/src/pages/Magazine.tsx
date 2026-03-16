@@ -4,10 +4,10 @@ import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import { CalendarDays, MapPin, Share2, Printer, Camera } from "lucide-react";
 
-export default function Magazine() {
+export default function Magazine({ tripId = "1" }: { tripId?: string }) {
   
   return (
-    <AppLayout>
+    <AppLayout tripId={tripId}>
       <div className="flex flex-col bg-[#05050a]">
         
         {/* Magazine Header Actions */}
