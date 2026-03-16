@@ -9,7 +9,7 @@ import { Link } from "wouter";
 import {
   CloudSun, ArrowDownCircle, Camera, CheckCircle2,
   MapPin, Clock, ArrowRight, Wallet, BookOpen, Bot,
-  Share2, Shirt, Shield, Sparkles
+  Share2, Shirt, Shield, Sparkles, Building2
 } from "lucide-react";
 import { motion } from "framer-motion";
 import ShareModal from "@/components/ShareModal";
@@ -214,6 +214,16 @@ export default function Dashboard({ tripId = "1" }: { tripId?: string }) {
                   <Bot className="h-5 w-5" />
                 </div>
                 <span className="font-medium text-sm text-foreground">AI Expert</span>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link href={`/trip/${tripId}/neighborhoods`} className="group col-span-2">
+            <Card className="hover:bg-muted/50 border-border transition-all cursor-pointer group-hover:border-amber-500/30 shadow-sm">
+              <CardContent className="p-4 flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500 group-hover:scale-110 transition-transform">
+                  <Building2 className="h-5 w-5" />
+                </div>
+                <span className="font-medium text-sm text-foreground">Neighborhoods & Where to Stay</span>
               </CardContent>
             </Card>
           </Link>

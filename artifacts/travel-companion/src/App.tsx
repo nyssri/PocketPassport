@@ -10,6 +10,7 @@ import Documents from "@/pages/Documents";
 import Currency from "@/pages/Currency";
 import Magazine from "@/pages/Magazine";
 import Safety from "@/pages/Safety";
+import Neighborhoods from "@/pages/Neighborhoods";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -43,6 +44,9 @@ function Router() {
       </Route>
       <Route path="/trip/:tripId/safety">
         {(params) => <Safety tripId={params.tripId} />}
+      </Route>
+      <Route path="/trip/:tripId/neighborhoods">
+        {(params) => <Neighborhoods tripId={params.tripId} />}
       </Route>
       <Route component={NotFound} />
     </Switch>

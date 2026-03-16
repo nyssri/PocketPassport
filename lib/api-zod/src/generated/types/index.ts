@@ -24,6 +24,7 @@ export * from "./exchangeRates";
 export * from "./exchangeRatesRates";
 export * from "./getCurrencyRatesParams";
 export * from "./healthStatus";
+export * from "./neighborhood";
 export * from "./trip";
 export * from "./tripStatus";
 export * from "./updateDocumentInput";

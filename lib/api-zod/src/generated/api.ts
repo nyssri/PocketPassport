@@ -209,6 +209,36 @@ export const GetCurrencyRatesResponse = zod.object({
 });
 
 /**
+ * @summary Get neighborhood recommendations for a trip
+ */
+export const GetTripNeighborhoodsParams = zod.object({
+  tripId: zod.coerce.number(),
+});
+
+export const GetTripNeighborhoodsResponseItem = zod.object({
+  id: zod.number(),
+  tripId: zod.number(),
+  name: zod.string(),
+  safetyRating: zod.number(),
+  safetyLabel: zod.string(),
+  vibe: zod.string(),
+  vibeTags: zod.array(zod.string()),
+  bestFor: zod.array(zod.string()),
+  nearbyAttractions: zod.array(zod.string()),
+  stayPick: zod.string().optional(),
+  stayPrice: zod.string().optional(),
+  stayType: zod.string().optional(),
+  highlight: zod.string().optional(),
+  walkScore: zod.number().optional(),
+  transitScore: zod.number().optional(),
+  avgNightlyBudget: zod.string().optional(),
+  colorTag: zod.string().optional(),
+});
+export const GetTripNeighborhoodsResponse = zod.array(
+  GetTripNeighborhoodsResponseItem,
+);
+
+/**
  * @summary Send a message to AI travel assistant
  */
 export const SendChatMessageBody = zod.object({

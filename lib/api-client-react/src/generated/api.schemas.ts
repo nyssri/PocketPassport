@@ -171,6 +171,26 @@ export interface ExchangeRates {
   updatedAt: string;
 }
 
+export interface Neighborhood {
+  id: number;
+  tripId: number;
+  name: string;
+  safetyRating: number;
+  safetyLabel: string;
+  vibe: string;
+  vibeTags: string[];
+  bestFor: string[];
+  nearbyAttractions: string[];
+  stayPick?: string;
+  stayPrice?: string;
+  stayType?: string;
+  highlight?: string;
+  walkScore?: number;
+  transitScore?: number;
+  avgNightlyBudget?: string;
+  colorTag?: string;
+}
+
 export interface ChatMessageInput {
   message: string;
   tripId?: number;

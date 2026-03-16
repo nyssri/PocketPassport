@@ -29,6 +29,7 @@ import type {
   ExchangeRates,
   GetCurrencyRatesParams,
   HealthStatus,
+  Neighborhood,
   Trip,
   UpdateDocumentInput,
 } from "./api.schemas";
@@ -966,6 +967,95 @@ export function useGetCurrencyRates<
   },
 ): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getGetCurrencyRatesQueryOptions(params, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Get neighborhood recommendations for a trip
+ */
+export const getGetTripNeighborhoodsUrl = (tripId: number) => {
+  return `/api/trips/${tripId}/neighborhoods`;
+};
+
+export const getTripNeighborhoods = async (
+  tripId: number,
+  options?: RequestInit,
+): Promise<Neighborhood[]> => {
+  return customFetch<Neighborhood[]>(getGetTripNeighborhoodsUrl(tripId), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetTripNeighborhoodsQueryKey = (tripId: number) => {
+  return [`/api/trips/${tripId}/neighborhoods`] as const;
+};
+
+export const getGetTripNeighborhoodsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getTripNeighborhoods>>,
+  TError = ErrorType<unknown>,
+>(
+  tripId: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getTripNeighborhoods>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetTripNeighborhoodsQueryKey(tripId);
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getTripNeighborhoods>>
+  > = ({ signal }) =>
+    getTripNeighborhoods(tripId, { signal, ...requestOptions });
+
+  return {
+    queryKey,
+    queryFn,
+    enabled: !!tripId,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof getTripNeighborhoods>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetTripNeighborhoodsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getTripNeighborhoods>>
+>;
+export type GetTripNeighborhoodsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get neighborhood recommendations for a trip
+ */
+
+export function useGetTripNeighborhoods<
+  TData = Awaited<ReturnType<typeof getTripNeighborhoods>>,
+  TError = ErrorType<unknown>,
+>(
+  tripId: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getTripNeighborhoods>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetTripNeighborhoodsQueryOptions(tripId, options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

@@ -15,6 +15,8 @@ tags:
     description: Trip activities
   - name: documents
     description: Document checklist
+  - name: neighborhoods
+    description: Neighborhood recommendations
   - name: currency
     description: Currency conversion
   - name: chat
@@ -242,6 +244,26 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ExchangeRates"
+  /trips/{tripId}/neighborhoods:
+    get:
+      operationId: getTripNeighborhoods
+      tags: [neighborhoods]
+      summary: Get neighborhood recommendations for a trip
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of neighborhoods
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Neighborhood"
   /chat:
     post:
       operationId: sendChatMessage
@@ -480,6 +502,59 @@ components:
         - base
         - rates
         - updatedAt
+    Neighborhood:
+      type: object
+      properties:
+        id:
+          type: integer
+        tripId:
+          type: integer
+        name:
+          type: string
+        safetyRating:
+          type: number
+        safetyLabel:
+          type: string
+        vibe:
+          type: string
+        vibeTags:
+          type: array
+          items:
+            type: string
+        bestFor:
+          type: array
+          items:
+            type: string
+        nearbyAttractions:
+          type: array
+          items:
+            type: string
+        stayPick:
+          type: string
+        stayPrice:
+          type: string
+        stayType:
+          type: string
+        highlight:
+          type: string
+        walkScore:
+          type: integer
+        transitScore:
+          type: integer
+        avgNightlyBudget:
+          type: string
+        colorTag:
+          type: string
+      required:
+        - id
+        - tripId
+        - name
+        - safetyRating
+        - safetyLabel
+        - vibe
+        - vibeTags
+        - bestFor
+        - nearbyAttractions
     ChatMessageInput:
       type: object
       properties:

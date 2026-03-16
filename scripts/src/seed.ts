@@ -1,5 +1,5 @@
 import { db } from "@workspace/db";
-import { tripsTable, activitiesTable, documentsTable } from "@workspace/db/schema";
+import { tripsTable, activitiesTable, documentsTable, neighborhoodsTable } from "@workspace/db/schema";
 
 async function seed() {
   console.log("Seeding database...");
@@ -25,8 +25,6 @@ async function seed() {
     { tripId: tokyoTrip.id, title: "Harajuku Shopping", date: "2025-03-16", startTime: "12:00 PM", endTime: "3:00 PM", location: "Harajuku, Tokyo", description: "Takeshita Street shopping", status: "completed", dayNumber: 2 },
   ]);
 
-  console.log("Created Tokyo activities");
-
   await db.insert(documentsTable).values([
     { tripId: tokyoTrip.id, title: "Passport validity", category: "visa", completed: true, statusLabel: "Valid until 2028", statusType: "success" },
     { tripId: tokyoTrip.id, title: "Japan tourist visa", category: "visa", completed: true, statusLabel: "Approved", statusType: "success" },
@@ -42,7 +40,100 @@ async function seed() {
     { tripId: tokyoTrip.id, title: "Portable WiFi", category: "other", completed: true, statusLabel: "Reserved", statusType: "success" },
   ]);
 
-  console.log("Created Tokyo documents");
+  await db.insert(neighborhoodsTable).values([
+    {
+      tripId: tokyoTrip.id,
+      name: "Shibuya / Harajuku",
+      safetyRating: 4.5,
+      safetyLabel: "Very Safe",
+      vibe: "Trendy, energetic, great nightlife",
+      vibeTags: ["Trendy", "Nightlife", "Shopping"],
+      bestFor: ["Teens", "Shopping", "Nightlife", "First-timers"],
+      nearbyAttractions: ["Shibuya Crossing", "Meiji Shrine", "Harajuku Takeshita Street", "Shibuya Sky"],
+      stayPick: "Tokyu Stay Shibuya",
+      stayPrice: "¥12,000/night",
+      stayType: "Hotel",
+      highlight: "Steps from Shibuya Crossing & Harajuku's Takeshita Street — Tokyo's most iconic area",
+      walkScore: 95,
+      transitScore: 98,
+      avgNightlyBudget: "$80-150",
+      colorTag: "bg-primary",
+    },
+    {
+      tripId: tokyoTrip.id,
+      name: "Shinjuku (South)",
+      safetyRating: 4.3,
+      safetyLabel: "Safe",
+      vibe: "Urban hub, excellent transit access",
+      vibeTags: ["Urban", "Transit Hub", "Business"],
+      bestFor: ["Families", "Business", "Transit", "Day-trippers"],
+      nearbyAttractions: ["Shinjuku Gyoen Park", "Golden Gai", "Tokyo Metropolitan Government Building"],
+      stayPick: "Hotel Gracery Shinjuku",
+      stayPrice: "¥18,000/night",
+      stayType: "Hotel",
+      highlight: "The Godzilla hotel! Major train hub for Mt. Fuji and Hakone day trips",
+      walkScore: 92,
+      transitScore: 99,
+      avgNightlyBudget: "$120-200",
+      colorTag: "bg-violet-500",
+    },
+    {
+      tripId: tokyoTrip.id,
+      name: "Asakusa",
+      safetyRating: 4.8,
+      safetyLabel: "Very Safe",
+      vibe: "Traditional, calm, family-friendly",
+      vibeTags: ["Traditional", "Quiet", "Cultural"],
+      bestFor: ["Families", "Culture", "Budget", "Temples"],
+      nearbyAttractions: ["Senso-ji Temple", "Nakamise Shopping Street", "Tokyo Skytree", "Sumida River"],
+      stayPick: "Gate Hotel Kaminarimon",
+      stayPrice: "¥15,000/night",
+      stayType: "Hotel",
+      highlight: "Walk to Senso-ji Temple, authentic old-Tokyo charm, great street food",
+      walkScore: 88,
+      transitScore: 85,
+      avgNightlyBudget: "$60-120",
+      colorTag: "bg-success",
+    },
+    {
+      tripId: tokyoTrip.id,
+      name: "Odaiba",
+      safetyRating: 4.9,
+      safetyLabel: "Very Safe",
+      vibe: "Waterfront, spacious, kid-friendly",
+      vibeTags: ["Waterfront", "Family", "Modern"],
+      bestFor: ["Kids", "Relaxed", "Views", "Shopping"],
+      nearbyAttractions: ["TeamLab Borderless", "Gundam Statue", "Odaiba Beach", "DiverCity"],
+      stayPick: "Hilton Tokyo Odaiba",
+      stayPrice: "¥22,000/night",
+      stayType: "Hotel",
+      highlight: "TeamLab, Gundam, beaches — perfect for families with kids",
+      walkScore: 70,
+      transitScore: 75,
+      avgNightlyBudget: "$150-250",
+      colorTag: "bg-blue-500",
+    },
+    {
+      tripId: tokyoTrip.id,
+      name: "Ginza",
+      safetyRating: 4.7,
+      safetyLabel: "Very Safe",
+      vibe: "Upscale, polished, luxury shopping",
+      vibeTags: ["Luxury", "Upscale", "Dining"],
+      bestFor: ["Couples", "Luxury", "Dining", "Art"],
+      nearbyAttractions: ["Tsukiji Outer Market", "Kabuki-za Theatre", "Imperial Palace East Gardens"],
+      stayPick: "Mitsui Garden Hotel Ginza",
+      stayPrice: "¥25,000/night",
+      stayType: "Hotel",
+      highlight: "Tokyo's most prestigious shopping and dining district, close to Tsukiji Market",
+      walkScore: 90,
+      transitScore: 95,
+      avgNightlyBudget: "$180-350",
+      colorTag: "bg-amber-500",
+    },
+  ]);
+
+  console.log("Created Tokyo data (activities, documents, neighborhoods)");
 
   const [baliTrip] = await db.insert(tripsTable).values({
     destination: "Bali",
@@ -64,8 +155,6 @@ async function seed() {
     { tripId: baliTrip.id, title: "Tirta Empul Water Temple", date: "2025-05-06", startTime: "8:00 AM", endTime: "10:30 AM", location: "Tampaksiring, Bali", description: "Sacred purification temple with holy spring water", status: "upcoming", dayNumber: 6 },
   ]);
 
-  console.log("Created Bali activities");
-
   await db.insert(documentsTable).values([
     { tripId: baliTrip.id, title: "Passport validity", category: "visa", completed: true, statusLabel: "Valid until 2028", statusType: "success" },
     { tripId: baliTrip.id, title: "Indonesia VOA (Visa on Arrival)", category: "visa", completed: false, statusLabel: "Get at airport", statusType: "warning" },
@@ -80,7 +169,100 @@ async function seed() {
     { tripId: baliTrip.id, title: "International driving permit", category: "other", completed: false, statusLabel: "Pending", statusType: "warning" },
   ]);
 
-  console.log("Created Bali documents");
+  await db.insert(neighborhoodsTable).values([
+    {
+      tripId: baliTrip.id,
+      name: "Ubud",
+      safetyRating: 4.6,
+      safetyLabel: "Very Safe",
+      vibe: "Artistic, spiritual, nature-immersed",
+      vibeTags: ["Spiritual", "Nature", "Artsy"],
+      bestFor: ["Wellness", "Culture", "Nature", "Yoga"],
+      nearbyAttractions: ["Monkey Forest", "Tegallalang Rice Terraces", "Tirta Empul Temple", "Ubud Palace"],
+      stayPick: "Bisma Eight Villas",
+      stayPrice: "$120/night",
+      stayType: "Boutique Villa",
+      highlight: "Bali's cultural heart — lush rice paddies, art galleries, yoga retreats, and the Monkey Forest",
+      walkScore: 55,
+      transitScore: 30,
+      avgNightlyBudget: "$40-150",
+      colorTag: "bg-success",
+    },
+    {
+      tripId: baliTrip.id,
+      name: "Seminyak",
+      safetyRating: 4.4,
+      safetyLabel: "Safe",
+      vibe: "Upscale beach, dining, nightlife",
+      vibeTags: ["Beach", "Dining", "Nightlife"],
+      bestFor: ["Couples", "Foodies", "Nightlife", "Shopping"],
+      nearbyAttractions: ["Seminyak Beach", "Potato Head Beach Club", "Petitenget Temple", "Eat Street"],
+      stayPick: "The Legian Seminyak",
+      stayPrice: "$200/night",
+      stayType: "Beachfront Resort",
+      highlight: "Best beach clubs, sunset cocktails, international restaurants, and boutique shopping",
+      walkScore: 65,
+      transitScore: 40,
+      avgNightlyBudget: "$80-250",
+      colorTag: "bg-primary",
+    },
+    {
+      tripId: baliTrip.id,
+      name: "Canggu",
+      safetyRating: 4.3,
+      safetyLabel: "Safe",
+      vibe: "Surf town, digital nomad hub, laid-back",
+      vibeTags: ["Surfing", "Nomad", "Hipster"],
+      bestFor: ["Surfers", "Digital Nomads", "Budget", "Young Travelers"],
+      nearbyAttractions: ["Echo Beach", "Batu Bolong Beach", "Tanah Lot Temple", "Finns Beach Club"],
+      stayPick: "The Slow Canggu",
+      stayPrice: "$90/night",
+      stayType: "Boutique Hotel",
+      highlight: "Bali's coolest surf town — great waves, co-working spaces, healthy cafes, and sunset bars",
+      walkScore: 45,
+      transitScore: 25,
+      avgNightlyBudget: "$30-100",
+      colorTag: "bg-blue-500",
+    },
+    {
+      tripId: baliTrip.id,
+      name: "Uluwatu / Bukit",
+      safetyRating: 4.5,
+      safetyLabel: "Very Safe",
+      vibe: "Cliffside luxury, dramatic scenery",
+      vibeTags: ["Cliffs", "Luxury", "Scenic"],
+      bestFor: ["Couples", "Honeymoon", "Surfing", "Views"],
+      nearbyAttractions: ["Uluwatu Temple", "Padang Padang Beach", "Single Fin Bar", "Nyang Nyang Beach"],
+      stayPick: "Six Senses Uluwatu",
+      stayPrice: "$350/night",
+      stayType: "Luxury Cliff Resort",
+      highlight: "Dramatic clifftop temples, world-class surf breaks, and Bali's most stunning ocean views",
+      walkScore: 25,
+      transitScore: 15,
+      avgNightlyBudget: "$100-400",
+      colorTag: "bg-violet-500",
+    },
+    {
+      tripId: baliTrip.id,
+      name: "Nusa Dua",
+      safetyRating: 4.8,
+      safetyLabel: "Very Safe",
+      vibe: "Resort enclave, calm beaches, family-friendly",
+      vibeTags: ["Resort", "Family", "Calm"],
+      bestFor: ["Families", "Relaxation", "All-inclusive", "Kids"],
+      nearbyAttractions: ["Water Blow", "Museum Pasifika", "Geger Beach", "Bali Collection Shopping"],
+      stayPick: "The Mulia Resort",
+      stayPrice: "$280/night",
+      stayType: "5-Star Resort",
+      highlight: "Bali's safest resort area — clean beaches, calm waters, and top-tier all-inclusive resorts",
+      walkScore: 40,
+      transitScore: 35,
+      avgNightlyBudget: "$120-350",
+      colorTag: "bg-amber-500",
+    },
+  ]);
+
+  console.log("Created Bali data (activities, documents, neighborhoods)");
   console.log("Seed complete!");
   process.exit(0);
 }

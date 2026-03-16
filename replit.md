@@ -64,14 +64,15 @@ Tagline: "We automate the boring. You bring the fun."
 - Success: `#2ba86a` (green), Warning: `#f59e0b` (amber)
 - Fonts: Outfit (display) + DM Sans (body)
 
-**7 Screens (trip-aware routing):**
+**8 Screens (trip-aware routing):**
 1. **Landing** (`/`) — Trip planning wizard: destination search, popular destinations grid, date/travelers selection, travel style picker (6 styles, pick up to 3), budget selector, trip summary. Also shows "Your Trips" list with existing trip cards and progress bars.
-2. **Dashboard** (`/trip/:id`) — Trip hero card with share button, progress bar, weather + clothing recommendations, 4 quick actions (Currency, Documents, Safety, AI Expert), Top Attractions carousel, upcoming activities timeline
+2. **Dashboard** (`/trip/:id`) — Trip hero card with share button, progress bar, weather + clothing recommendations, 5 quick actions (Currency, Documents, Safety, AI Expert, Neighborhoods), Top Attractions carousel, upcoming activities timeline
 3. **AI Chat** (`/trip/:id/chat`) — Conversational Local Expert with rich keyword-matching responses for restaurants, dietary needs (vegetarian/vegan/halal/gluten-free), accommodations, safety, attractions, weather/clothing, customs/etiquette, currency, and transportation
 4. **Documents** (`/trip/:id/documents`) — Pre-trip checklist fetched from DB, toggleable checkboxes via PATCH API
 5. **Currency** (`/trip/:id/currency`) — Currency converter using GET `/api/currency/convert`, swap direction, quick favorites
 6. **Magazine** (`/trip/:id/magazine`) — Auto-generated travel magazine preview with AI-generated cover images
 7. **Safety** (`/trip/:id/safety`) — Neighborhood safety guide with ratings, accommodation recommendations by area/budget, cautionary areas, and emergency contacts
+8. **Neighborhoods** (`/trip/:id/neighborhoods`) — Expandable neighborhood cards fetched from DB via API, showing safety rating, vibe tags, walk/transit scores, nightly budget range, nearby attractions, best-for tags, stay recommendations with price
 
 **Key dependencies:** React Query (via `@workspace/api-client-react`), Framer Motion, Wouter, Lucide icons, clsx, tailwind-merge, date-fns
 
@@ -86,6 +87,7 @@ Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` 
   - `activities.ts` — GET `/api/trips/:tripId/activities`
   - `documents.ts` — GET/POST `/api/trips/:tripId/documents`, PATCH `/api/trips/:tripId/documents/:documentId`
   - `currency.ts` — GET `/api/currency/convert`, GET `/api/currency/rates` (hardcoded exchange rates)
+  - `neighborhoods.ts` — GET `/api/trips/:tripId/neighborhoods` (neighborhood recommendations)
   - `chat.ts` — POST `/api/chat` (keyword-matching AI responses)
   - `health.ts` — GET `/api/health`
 - Depends on: `@workspace/db`, `@workspace/api-zod`
@@ -98,7 +100,7 @@ Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client insta
 
 - `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
 - `src/schema/index.ts` — barrel re-export of all models
-- Tables: `trips`, `activities`, `documents` (with enums for status, category, etc.)
+- Tables: `trips`, `activities`, `documents`, `neighborhoods` (with enums for status, category, etc.)
 - `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
 - Exports: `.` (pool, db, schema), `./schema` (schema only)
 
@@ -130,5 +132,5 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 ## Demo Data
 
 The database is seeded with two trips:
-1. **Tokyo Adventure** (Mar 15-22, 2025) — 7 activities, 12 documents across visa/insurance/vaccination/booking/other
-2. **Bali Adventure** (May 1-10, 2025) — 6 activities (Monkey Forest, Rice Terraces, Uluwatu, Seminyak, Mt. Batur, Tirta Empul), 11 documents including VOA, vaccinations (typhoid, rabies), scooter rental, IDP
+1. **Tokyo Adventure** (Mar 15-22, 2025) — 7 activities, 12 documents, 5 neighborhoods (Shibuya/Harajuku, Shinjuku, Asakusa, Odaiba, Ginza) with walk/transit scores, stay picks, and vibe tags
+2. **Bali Adventure** (May 1-10, 2025) — 6 activities, 11 documents, 5 neighborhoods (Ubud, Seminyak, Canggu, Uluwatu/Bukit, Nusa Dua) with walk/transit scores, stay picks, and vibe tags
