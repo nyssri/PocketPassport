@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -5,13 +6,14 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useGetTrip, useGetTripActivities } from "@workspace/api-client-react";
 import { Link } from "wouter";
-import { 
-  CloudSun, ArrowDownCircle, Camera, CheckCircle2, 
-  MapPin, Clock, ArrowRight, Wallet, BookOpen, Bot
+import {
+  CloudSun, ArrowDownCircle, Camera, CheckCircle2,
+  MapPin, Clock, ArrowRight, Wallet, BookOpen, Bot,
+  Share2, Shirt, Shield, Sparkles
 } from "lucide-react";
 import { motion } from "framer-motion";
+import ShareModal from "@/components/ShareModal";
 
-// MOCK DATA FOR FALLBACK (ensures UI always looks good)
 const mockTrip = {
   id: 1,
   destination: "Tokyo",
@@ -33,24 +35,31 @@ const mockTrip = {
 
 const mockActivities = [
   {
-    id: 1, tripId: 1, title: "Tsukiji Outer Market Tour", 
-    date: "2025-03-19", startTime: "10:00 AM", endTime: "12:30 PM", 
+    id: 1, tripId: 1, title: "Tsukiji Outer Market Tour",
+    date: "2025-03-19", startTime: "10:00 AM", endTime: "12:30 PM",
     status: "active" as const
   },
   {
-    id: 2, tripId: 1, title: "TeamLab Borderless", 
-    date: "2025-03-19", startTime: "2:00 PM", endTime: "5:00 PM", 
+    id: 2, tripId: 1, title: "TeamLab Borderless",
+    date: "2025-03-19", startTime: "2:00 PM", endTime: "5:00 PM",
     status: "upcoming" as const
   },
   {
-    id: 3, tripId: 1, title: "Shibuya Sky Sunset", 
-    date: "2025-03-19", startTime: "5:30 PM", endTime: "7:00 PM", 
+    id: 3, tripId: 1, title: "Shibuya Sky Sunset",
+    date: "2025-03-19", startTime: "5:30 PM", endTime: "7:00 PM",
     status: "upcoming" as const
   }
 ];
 
+const topAttractions = [
+  { name: "TeamLab Borderless", category: "Art & Culture", rating: 4.8, time: "2-3 hrs", emoji: "🎨" },
+  { name: "Senso-ji Temple", category: "Historic", rating: 4.7, time: "1-2 hrs", emoji: "⛩" },
+  { name: "Shibuya Sky", category: "Viewpoint", rating: 4.6, time: "1 hr", emoji: "🌃" },
+  { name: "Meiji Shrine", category: "Nature & Spiritual", rating: 4.7, time: "1-2 hrs", emoji: "🌲" },
+];
+
 export default function Dashboard() {
-  // Try to use real API, fallback to mock if error/loading
+  const [shareOpen, setShareOpen] = useState(false);
   const { data: tripData } = useGetTrip(1, { query: { retry: false } });
   const { data: activitiesData } = useGetTripActivities(1, { query: { retry: false } });
 
@@ -60,21 +69,28 @@ export default function Dashboard() {
   return (
     <AppLayout>
       <div className="flex flex-col gap-6 p-6">
-        
+
         {/* Hero Card */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1 }}
           className="relative h-48 rounded-3xl overflow-hidden shadow-2xl shadow-black/40 group"
         >
-          <img 
-            src={`${import.meta.env.BASE_URL}images/tokyo-hero.png`} 
-            alt="Tokyo Adventure" 
+          <img
+            src={`${import.meta.env.BASE_URL}images/tokyo-hero.png`}
+            alt="Tokyo Adventure"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a1a] via-[#0a0a1a]/50 to-transparent" />
-          
+
+          <button
+            onClick={() => setShareOpen(true)}
+            className="absolute top-4 right-4 h-9 w-9 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors z-10"
+          >
+            <Share2 className="h-4 w-4 text-white" />
+          </button>
+
           <div className="absolute bottom-0 left-0 right-0 p-5 flex flex-col gap-2">
             <h2 className="text-2xl font-display font-bold text-white drop-shadow-md">
               {trip.destination} Adventure
@@ -82,7 +98,7 @@ export default function Dashboard() {
             <p className="text-sm text-white/80 font-medium">
               {trip.totalDays} Days · Mar 15 – Mar 22, 2025
             </p>
-            
+
             <div className="flex items-center gap-3 mt-1">
               <Badge variant="success" className="bg-success/20 text-success border border-success/30 gap-1.5 py-1">
                 <ArrowDownCircle className="h-3 w-3" /> Synced
@@ -103,9 +119,9 @@ export default function Dashboard() {
                 <span className="text-primary font-bold text-sm">Day {trip.currentDay} of {trip.totalDays}</span>
               </div>
               <div className="h-3 w-full bg-muted rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-gradient-to-r from-primary to-secondary rounded-full" 
-                  style={{ width: `${trip.progressPercent}%` }} 
+                <div
+                  className="h-full bg-gradient-to-r from-primary to-secondary rounded-full"
+                  style={{ width: `${trip.progressPercent}%` }}
                 />
               </div>
               <div className="flex justify-between mt-2 text-xs text-muted-foreground font-medium">
@@ -117,23 +133,46 @@ export default function Dashboard() {
           </Card>
         </motion.div>
 
-        {/* Weather Card */}
+        {/* Weather + Clothing Card */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
           <Card className="border-white/5 bg-card overflow-hidden relative">
             <div className="absolute right-0 top-0 w-32 h-32 bg-warning/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none" />
-            <CardContent className="p-5 flex items-center justify-between relative z-10">
-              <div className="flex items-center gap-4">
-                <div className="h-14 w-14 rounded-2xl bg-muted flex items-center justify-center">
-                  <CloudSun className="h-8 w-8 text-warning" />
+            <CardContent className="p-5 relative z-10">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-4">
+                  <div className="h-14 w-14 rounded-2xl bg-muted flex items-center justify-center">
+                    <CloudSun className="h-8 w-8 text-warning" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-white text-base">{trip.destination}, {trip.country}</h3>
+                    <p className="text-xs text-muted-foreground mt-1">{trip.weather?.condition} · Humidity {trip.weather?.humidity}%</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-bold text-white text-base">{trip.destination}, {trip.country}</h3>
-                  <p className="text-xs text-muted-foreground mt-1">{trip.weather?.condition} · Humidity {trip.weather?.humidity}%</p>
+                <div className="text-right">
+                  <div className="text-3xl font-display font-bold text-white">{trip.weather?.temperature}°C</div>
+                  <div className="text-[10px] text-muted-foreground">Feels like {trip.weather?.feelsLike}°C</div>
                 </div>
               </div>
-              <div className="text-right">
-                <div className="text-3xl font-display font-bold text-white">{trip.weather?.temperature}°C</div>
-                <div className="text-[10px] text-muted-foreground">Feels like {trip.weather?.feelsLike}°C</div>
+
+              <div className="border-t border-white/5 pt-3 mt-1">
+                <div className="flex items-center gap-1.5 mb-2">
+                  <Shirt className="h-3.5 w-3.5 text-secondary" />
+                  <span className="text-xs font-medium text-secondary">What to Wear Today</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="flex items-center gap-2 text-xs text-white/70">
+                    <span className="text-base">👕</span> Light layers + jacket
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-white/70">
+                    <span className="text-base">👟</span> Comfy walking shoes
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-white/70">
+                    <span className="text-base">🌂</span> Compact umbrella
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-white/70">
+                    <span className="text-base">🧥</span> Evening jacket (8°C)
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -161,6 +200,65 @@ export default function Dashboard() {
               </CardContent>
             </Card>
           </Link>
+          <Link href="/safety" className="group">
+            <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-success/30">
+              <CardContent className="p-4 flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-success/10 flex items-center justify-center text-success group-hover:scale-110 transition-transform">
+                  <Shield className="h-5 w-5" />
+                </div>
+                <span className="font-medium text-sm text-white/90">Safety</span>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link href="/chat" className="group">
+            <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-violet-500/30">
+              <CardContent className="p-4 flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-violet-500/10 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform">
+                  <Bot className="h-5 w-5" />
+                </div>
+                <span className="font-medium text-sm text-white/90">AI Expert</span>
+              </CardContent>
+            </Card>
+          </Link>
+        </div>
+
+        {/* Top Attractions */}
+        <div className="mt-2">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-primary" />
+              <h3 className="font-display font-semibold text-lg text-white">Top Attractions</h3>
+            </div>
+            <Button variant="link" size="sm" className="text-muted-foreground h-auto p-0">View all</Button>
+          </div>
+
+          <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+            {topAttractions.map((attraction, i) => (
+              <motion.div
+                key={attraction.name}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 + (i * 0.1) }}
+                className="min-w-[160px] shrink-0"
+              >
+                <Card className="bg-card/50 border-white/5 hover:bg-card transition-colors cursor-pointer h-full">
+                  <CardContent className="p-4 flex flex-col gap-2">
+                    <span className="text-2xl">{attraction.emoji}</span>
+                    <h4 className="font-medium text-white text-sm leading-tight">{attraction.name}</h4>
+                    <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                      <span className="text-warning">★</span>
+                      <span>{attraction.rating}</span>
+                      <span>·</span>
+                      <span>{attraction.time}</span>
+                    </div>
+                    <Badge variant="outline" className="w-fit text-[9px] py-0 border-white/10 text-muted-foreground">
+                      {attraction.category}
+                    </Badge>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         {/* Timeline */}
@@ -169,22 +267,21 @@ export default function Dashboard() {
             <h3 className="font-display font-semibold text-lg text-white">Upcoming Activities</h3>
             <Button variant="link" size="sm" className="text-muted-foreground h-auto p-0">View all</Button>
           </div>
-          
+
           <div className="relative pl-4 space-y-6 before:absolute before:inset-y-2 before:left-[21px] before:w-[2px] before:bg-muted">
             {activities.map((act, i) => (
-              <motion.div 
+              <motion.div
                 key={act.id}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4 + (i * 0.1) }}
                 className="relative pl-8"
               >
-                {/* Timeline Dot */}
                 <div className={cn(
                   "absolute left-[5px] top-1 h-3 w-3 rounded-full border-2 ring-4 ring-background",
                   act.status === 'active' ? "bg-primary border-primary" : "bg-muted border-white/20"
                 )} />
-                
+
                 <Card className={cn(
                   "border-white/5",
                   act.status === 'active' ? "bg-card shadow-md shadow-primary/5 border-primary/20" : "bg-card/50"
@@ -211,6 +308,12 @@ export default function Dashboard() {
         </div>
 
       </div>
+
+      <ShareModal
+        isOpen={shareOpen}
+        onClose={() => setShareOpen(false)}
+        tripName="Tokyo Adventure"
+      />
     </AppLayout>
   );
 }

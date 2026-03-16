@@ -62,12 +62,13 @@ React + Vite frontend for the Travel Companion app. Mobile-first dark theme desi
 - Success: `#4ade80` (green), Warning: `#fbbf24` (amber)
 - Fonts: Roboto + Noto Sans
 
-**5 Screens:**
-1. **Dashboard** (`/`) — Trip hero card, progress bar, weather widget, quick actions, upcoming activities timeline
-2. **AI Chat** (`/chat`) — Real-time chat with keyword-matching AI assistant via POST `/api/chat`
+**6 Screens:**
+1. **Dashboard** (`/`) — Trip hero card with share button, progress bar, weather + clothing recommendations, 4 quick actions (Currency, Documents, Safety, AI Expert), Top Attractions carousel, upcoming activities timeline
+2. **AI Chat** (`/chat`) — Conversational Local Expert with rich keyword-matching responses for restaurants, dietary needs (vegetarian/vegan/halal/gluten-free), accommodations, safety, attractions, weather/clothing, customs/etiquette, currency, and transportation
 3. **Documents** (`/documents`) — Pre-trip checklist fetched from DB, toggleable checkboxes via PATCH API
 4. **Currency** (`/currency`) — Currency converter using GET `/api/currency/convert`, swap direction, quick favorites
 5. **Magazine** (`/magazine`) — Auto-generated travel magazine preview with AI-generated cover images
+6. **Safety** (`/safety`) — Neighborhood safety guide with ratings, accommodation recommendations by area/budget, cautionary areas, and emergency contacts
 
 **Key dependencies:** React Query (via `@workspace/api-client-react`), Framer Motion, Wouter, Lucide icons, clsx, tailwind-merge, date-fns
 

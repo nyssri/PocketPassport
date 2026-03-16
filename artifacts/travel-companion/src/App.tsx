@@ -9,6 +9,7 @@ import Chat from "@/pages/Chat";
 import Documents from "@/pages/Documents";
 import Currency from "@/pages/Currency";
 import Magazine from "@/pages/Magazine";
+import Safety from "@/pages/Safety";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -29,6 +30,7 @@ function Router() {
       <Route path="/documents" component={Documents} />
       <Route path="/currency" component={Currency} />
       <Route path="/magazine" component={Magazine} />
+      <Route path="/safety" component={Safety} />
       <Route component={NotFound} />
     </Switch>
   );
