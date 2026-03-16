@@ -20,15 +20,15 @@ export function AppLayout({ children, tripId }: AppLayoutProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground max-w-md mx-auto relative shadow-2xl overflow-hidden flex flex-col font-sans border-x border-white/5">
-      <header className="px-6 py-5 flex items-center justify-between z-10 sticky top-0 bg-background/80 backdrop-blur-xl border-b border-white/5">
+    <div className="min-h-screen bg-background text-foreground max-w-md mx-auto relative shadow-xl overflow-hidden flex flex-col font-sans border-x border-border">
+      <header className="px-6 py-5 flex items-center justify-between z-10 sticky top-0 bg-background/90 backdrop-blur-xl border-b border-border">
         <div className="flex items-center gap-3">
-          <Link href="/" className="h-10 w-10 rounded-xl bg-card border border-white/5 flex items-center justify-center shadow-lg shadow-black/20 hover:bg-muted transition-colors">
+          <Link href="/" className="h-10 w-10 rounded-xl bg-card border border-border flex items-center justify-center shadow-sm hover:bg-muted transition-colors">
             <ArrowLeft className="h-5 w-5 text-primary" />
           </Link>
-          <h1 className="font-display font-bold text-lg text-white">Travel Companion</h1>
+          <h1 className="font-display font-bold text-lg text-foreground">PocketPassport</h1>
         </div>
-        <button className="h-10 w-10 rounded-full bg-card border border-white/5 flex items-center justify-center hover:bg-muted transition-colors">
+        <button className="h-10 w-10 rounded-full bg-card border border-border flex items-center justify-center hover:bg-muted transition-colors">
           <User className="h-4 w-4 text-secondary" />
         </button>
       </header>
@@ -46,7 +46,7 @@ export function AppLayout({ children, tripId }: AppLayoutProps) {
         </motion.div>
       </main>
 
-      <nav className="absolute bottom-0 left-0 right-0 glass pb-safe border-t border-white/10 z-50">
+      <nav className="absolute bottom-0 left-0 right-0 glass pb-safe border-t border-border z-50">
         <div className="flex items-center justify-around px-6 py-4">
           {navItems.map((item) => {
             const isActive = location === item.path;
@@ -55,7 +55,7 @@ export function AppLayout({ children, tripId }: AppLayoutProps) {
               <Link key={item.path} href={item.path} className="relative flex flex-col items-center gap-1 p-2 group outline-none">
                 <div className={cn(
                   "p-2 rounded-xl transition-all duration-300 relative",
-                  isActive ? "text-primary" : "text-muted-foreground group-hover:text-white"
+                  isActive ? "text-primary" : "text-muted-foreground group-hover:text-foreground"
                 )}>
                   {isActive && (
                     <motion.div 

@@ -71,23 +71,22 @@ export default function Dashboard({ tripId = "1" }: { tripId?: string }) {
     <AppLayout tripId={tripId}>
       <div className="flex flex-col gap-6 p-6">
 
-        {/* Hero Card */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1 }}
-          className="relative h-48 rounded-3xl overflow-hidden shadow-2xl shadow-black/40 group"
+          className="relative h-48 rounded-3xl overflow-hidden shadow-xl group"
         >
           <img
             src={`${import.meta.env.BASE_URL}images/tokyo-hero.png`}
             alt="Tokyo Adventure"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a1a] via-[#0a0a1a]/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
           <button
             onClick={() => setShareOpen(true)}
-            className="absolute top-4 right-4 h-9 w-9 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors z-10"
+            className="absolute top-4 right-4 h-9 w-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/30 transition-colors z-10"
           >
             <Share2 className="h-4 w-4 text-white" />
           </button>
@@ -104,19 +103,18 @@ export default function Dashboard({ tripId = "1" }: { tripId?: string }) {
               <Badge variant="success" className="bg-success/20 text-success border border-success/30 gap-1.5 py-1">
                 <ArrowDownCircle className="h-3 w-3" /> Synced
               </Badge>
-              <Badge className="bg-secondary/20 text-secondary border border-secondary/30 gap-1.5 py-1">
+              <Badge className="bg-white/20 text-white border border-white/30 gap-1.5 py-1">
                 <Camera className="h-3 w-3" /> {trip.photoCount}
               </Badge>
             </div>
           </div>
         </motion.div>
 
-        {/* Progress Card */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          <Card className="border-white/5 bg-card/50">
+          <Card className="border-border shadow-sm">
             <CardContent className="p-5">
               <div className="flex justify-between items-end mb-3">
-                <span className="font-semibold text-white">Trip Progress</span>
+                <span className="font-semibold text-foreground">Trip Progress</span>
                 <span className="text-primary font-bold text-sm">Day {trip.currentDay} of {trip.totalDays}</span>
               </div>
               <div className="h-3 w-full bg-muted rounded-full overflow-hidden">
@@ -134,43 +132,42 @@ export default function Dashboard({ tripId = "1" }: { tripId?: string }) {
           </Card>
         </motion.div>
 
-        {/* Weather + Clothing Card */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-          <Card className="border-white/5 bg-card overflow-hidden relative">
+          <Card className="border-border overflow-hidden relative shadow-sm">
             <div className="absolute right-0 top-0 w-32 h-32 bg-warning/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none" />
             <CardContent className="p-5 relative z-10">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-4">
-                  <div className="h-14 w-14 rounded-2xl bg-muted flex items-center justify-center">
+                  <div className="h-14 w-14 rounded-2xl bg-warning/10 flex items-center justify-center">
                     <CloudSun className="h-8 w-8 text-warning" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white text-base">{trip.destination}, {trip.country}</h3>
+                    <h3 className="font-bold text-foreground text-base">{trip.destination}, {trip.country}</h3>
                     <p className="text-xs text-muted-foreground mt-1">{trip.weather?.condition} · Humidity {trip.weather?.humidity}%</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-3xl font-display font-bold text-white">{trip.weather?.temperature}°C</div>
+                  <div className="text-3xl font-display font-bold text-foreground">{trip.weather?.temperature}°C</div>
                   <div className="text-[10px] text-muted-foreground">Feels like {trip.weather?.feelsLike}°C</div>
                 </div>
               </div>
 
-              <div className="border-t border-white/5 pt-3 mt-1">
+              <div className="border-t border-border pt-3 mt-1">
                 <div className="flex items-center gap-1.5 mb-2">
                   <Shirt className="h-3.5 w-3.5 text-secondary" />
                   <span className="text-xs font-medium text-secondary">What to Wear Today</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="flex items-center gap-2 text-xs text-white/70">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="text-base">👕</span> Light layers + jacket
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-white/70">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="text-base">👟</span> Comfy walking shoes
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-white/70">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="text-base">🌂</span> Compact umbrella
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-white/70">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="text-base">🧥</span> Evening jacket (8°C)
                   </div>
                 </div>
@@ -179,56 +176,54 @@ export default function Dashboard({ tripId = "1" }: { tripId?: string }) {
           </Card>
         </motion.div>
 
-        {/* Quick Actions */}
         <div className="grid grid-cols-2 gap-3">
           <Link href={`/trip/${tripId}/currency`} className="group">
-            <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-primary/30">
+            <Card className="hover:bg-muted/50 border-border transition-all cursor-pointer group-hover:border-primary/30 shadow-sm">
               <CardContent className="p-4 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                   <Wallet className="h-5 w-5" />
                 </div>
-                <span className="font-medium text-sm text-white/90">Currency</span>
+                <span className="font-medium text-sm text-foreground">Currency</span>
               </CardContent>
             </Card>
           </Link>
           <Link href={`/trip/${tripId}/documents`} className="group">
-            <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-primary/30">
+            <Card className="hover:bg-muted/50 border-border transition-all cursor-pointer group-hover:border-primary/30 shadow-sm">
               <CardContent className="p-4 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
                   <BookOpen className="h-5 w-5" />
                 </div>
-                <span className="font-medium text-sm text-white/90">Documents</span>
+                <span className="font-medium text-sm text-foreground">Documents</span>
               </CardContent>
             </Card>
           </Link>
           <Link href={`/trip/${tripId}/safety`} className="group">
-            <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-success/30">
+            <Card className="hover:bg-muted/50 border-border transition-all cursor-pointer group-hover:border-success/30 shadow-sm">
               <CardContent className="p-4 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-success/10 flex items-center justify-center text-success group-hover:scale-110 transition-transform">
                   <Shield className="h-5 w-5" />
                 </div>
-                <span className="font-medium text-sm text-white/90">Safety</span>
+                <span className="font-medium text-sm text-foreground">Safety</span>
               </CardContent>
             </Card>
           </Link>
           <Link href={`/trip/${tripId}/chat`} className="group">
-            <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-violet-500/30">
+            <Card className="hover:bg-muted/50 border-border transition-all cursor-pointer group-hover:border-violet-500/30 shadow-sm">
               <CardContent className="p-4 flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-violet-500/10 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform">
+                <div className="h-10 w-10 rounded-full bg-violet-500/10 flex items-center justify-center text-violet-500 group-hover:scale-110 transition-transform">
                   <Bot className="h-5 w-5" />
                 </div>
-                <span className="font-medium text-sm text-white/90">AI Expert</span>
+                <span className="font-medium text-sm text-foreground">AI Expert</span>
               </CardContent>
             </Card>
           </Link>
         </div>
 
-        {/* Top Attractions */}
         <div className="mt-2">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
-              <h3 className="font-display font-semibold text-lg text-white">Top Attractions</h3>
+              <h3 className="font-display font-semibold text-lg text-foreground">Top Attractions</h3>
             </div>
             <Button variant="link" size="sm" className="text-muted-foreground h-auto p-0">View all</Button>
           </div>
@@ -242,17 +237,17 @@ export default function Dashboard({ tripId = "1" }: { tripId?: string }) {
                 transition={{ delay: 0.3 + (i * 0.1) }}
                 className="min-w-[160px] shrink-0"
               >
-                <Card className="bg-card/50 border-white/5 hover:bg-card transition-colors cursor-pointer h-full">
+                <Card className="border-border hover:bg-muted/50 transition-colors cursor-pointer h-full shadow-sm">
                   <CardContent className="p-4 flex flex-col gap-2">
                     <span className="text-2xl">{attraction.emoji}</span>
-                    <h4 className="font-medium text-white text-sm leading-tight">{attraction.name}</h4>
+                    <h4 className="font-medium text-foreground text-sm leading-tight">{attraction.name}</h4>
                     <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
                       <span className="text-warning">★</span>
                       <span>{attraction.rating}</span>
                       <span>·</span>
                       <span>{attraction.time}</span>
                     </div>
-                    <Badge variant="outline" className="w-fit text-[9px] py-0 border-white/10 text-muted-foreground">
+                    <Badge variant="outline" className="w-fit text-[9px] py-0 border-border text-muted-foreground">
                       {attraction.category}
                     </Badge>
                   </CardContent>
@@ -262,10 +257,9 @@ export default function Dashboard({ tripId = "1" }: { tripId?: string }) {
           </div>
         </div>
 
-        {/* Timeline */}
         <div className="mt-2">
           <div className="flex items-center justify-between mb-5">
-            <h3 className="font-display font-semibold text-lg text-white">Upcoming Activities</h3>
+            <h3 className="font-display font-semibold text-lg text-foreground">Upcoming Activities</h3>
             <Button variant="link" size="sm" className="text-muted-foreground h-auto p-0">View all</Button>
           </div>
 
@@ -280,16 +274,16 @@ export default function Dashboard({ tripId = "1" }: { tripId?: string }) {
               >
                 <div className={cn(
                   "absolute left-[5px] top-1 h-3 w-3 rounded-full border-2 ring-4 ring-background",
-                  act.status === 'active' ? "bg-primary border-primary" : "bg-muted border-white/20"
+                  act.status === 'active' ? "bg-primary border-primary" : "bg-muted border-border"
                 )} />
 
                 <Card className={cn(
-                  "border-white/5",
-                  act.status === 'active' ? "bg-card shadow-md shadow-primary/5 border-primary/20" : "bg-card/50"
+                  "border-border shadow-sm",
+                  act.status === 'active' ? "shadow-md shadow-primary/5 border-primary/20" : ""
                 )}>
                   <CardContent className="p-4">
                     <div className="flex justify-between items-start mb-2">
-                      <h4 className="font-medium text-white text-sm">{act.title}</h4>
+                      <h4 className="font-medium text-foreground text-sm">{act.title}</h4>
                       {act.status === 'active' && (
                         <span className="text-[10px] font-bold text-primary uppercase tracking-wider bg-primary/10 px-2 py-1 rounded-md">Now</span>
                       )}

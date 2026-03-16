@@ -37,41 +37,40 @@
 }
 
 :root {
-  /* Dark mode by default based on Miro design */
-  --background: 240 44% 7%;      /* #0a0a1a */
-  --foreground: 0 0% 100%;       /* #ffffff */
-  
-  --card: 240 28% 14%;           /* #1a1a2e */
-  --card-foreground: 0 0% 100%;
-  
-  --popover: 240 28% 14%;
-  --popover-foreground: 0 0% 100%;
-  
-  --primary: 9 100% 64%;         /* #ff6347 - Tomato */
+  --background: 220 20% 97%;          /* #f5f6f8 */
+  --foreground: 230 25% 15%;          /* #1e2230 */
+
+  --card: 0 0% 100%;                  /* #ffffff */
+  --card-foreground: 230 25% 15%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 230 25% 15%;
+
+  --primary: 9 100% 58%;              /* #ff4f38 - Vibrant coral-red */
   --primary-foreground: 0 0% 100%;
-  
-  --secondary: 9 100% 78%;       /* #ffa191 - Salmon */
-  --secondary-foreground: 240 44% 7%;
-  
-  --muted: 240 19% 20%;          /* #2a2a3e */
-  --muted-foreground: 0 0% 64%;  /* #a3a3a3 */
-  
-  --accent: 240 19% 20%;
-  --accent-foreground: 0 0% 100%;
-  
+
+  --secondary: 9 100% 72%;            /* #ff8a78 - Soft salmon */
+  --secondary-foreground: 230 25% 15%;
+
+  --muted: 220 14% 92%;               /* #e9eaee */
+  --muted-foreground: 220 10% 46%;    /* #6b7085 */
+
+  --accent: 220 14% 92%;
+  --accent-foreground: 230 25% 15%;
+
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  
-  --success: 142 71% 58%;        /* #4ade80 */
-  --success-foreground: 240 44% 7%;
-  
-  --warning: 48 96% 53%;         /* #facc15 */
-  --warning-foreground: 240 44% 7%;
-  
-  --border: 240 19% 20%;         /* #2a2a3e */
-  --input: 240 19% 20%;
-  --ring: 9 100% 64%;
-  
+
+  --success: 152 60% 42%;             /* #2ba86a */
+  --success-foreground: 0 0% 100%;
+
+  --warning: 38 92% 50%;              /* #f59e0b */
+  --warning-foreground: 230 25% 15%;
+
+  --border: 220 14% 89%;              /* #e0e2e7 */
+  --input: 220 14% 89%;
+  --ring: 9 100% 58%;
+
   --radius: 1rem;
 }
 
@@ -81,9 +80,8 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
-    /* Subtle gradient background for premium feel */
-    background-image: radial-gradient(circle at top right, rgba(255, 99, 71, 0.05), transparent 40%),
-                      radial-gradient(circle at bottom left, rgba(255, 161, 145, 0.03), transparent 40%);
+    background-image: radial-gradient(circle at top right, rgba(255, 79, 56, 0.04), transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(255, 138, 120, 0.03), transparent 40%);
     background-attachment: fixed;
   }
   h1, h2, h3, h4, h5, h6 {
@@ -92,7 +90,6 @@
   }
 }
 
-/* Custom Scrollbar for sleek dark mode */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -108,7 +105,9 @@
   background: hsl(var(--muted-foreground));
 }
 
-/* Utility for glassmorphism */
 .glass {
-  @apply bg-card/80 backdrop-blur-md border border-white/5 shadow-xl;
+  @apply bg-card/90 backdrop-blur-md border border-border shadow-lg;
 }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

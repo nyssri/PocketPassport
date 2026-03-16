@@ -90,18 +90,18 @@ export default function Safety({ tripId = "1" }: SafetyProps) {
     <AppLayout tripId={tripId}>
       <div className="p-6 pb-32 space-y-8">
         <div>
-          <h2 className="text-2xl font-display font-bold text-white mb-1">Safety & Neighborhoods</h2>
+          <h2 className="text-2xl font-display font-bold text-foreground mb-1">Safety & Neighborhoods</h2>
           <p className="text-sm text-muted-foreground">Tokyo, Japan · Area guide & stay recommendations</p>
         </div>
 
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="border-success/20 bg-success/5 overflow-hidden">
+          <Card className="border-success/30 bg-success/5 overflow-hidden shadow-sm">
             <CardContent className="p-4 flex items-start gap-4">
               <div className="h-10 w-10 rounded-full bg-success/10 flex items-center justify-center shrink-0 mt-0.5">
                 <Shield className="h-5 w-5 text-success" />
               </div>
               <div>
-                <h3 className="font-semibold text-white text-sm mb-1">Overall Safety Rating</h3>
+                <h3 className="font-semibold text-foreground text-sm mb-1">Overall Safety Rating</h3>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="flex">
                     {[1,2,3,4,5].map(i => (
@@ -110,7 +110,7 @@ export default function Safety({ tripId = "1" }: SafetyProps) {
                   </div>
                   <span className="text-sm font-bold text-success">4.6/5</span>
                 </div>
-                <p className="text-xs text-white/60 leading-relaxed">
+                <p className="text-xs text-muted-foreground leading-relaxed">
                   Japan ranks as one of the safest countries for travelers worldwide. Tokyo has extremely low crime rates and is safe to walk at night.
                 </p>
               </div>
@@ -119,7 +119,7 @@ export default function Safety({ tripId = "1" }: SafetyProps) {
         </motion.div>
 
         <div>
-          <h3 className="font-display font-semibold text-white mb-4 flex items-center gap-2">
+          <h3 className="font-display font-semibold text-foreground mb-4 flex items-center gap-2">
             <MapPin className="h-4 w-4 text-primary" />
             Neighborhoods & Where to Stay
           </h3>
@@ -132,13 +132,13 @@ export default function Safety({ tripId = "1" }: SafetyProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * i }}
               >
-                <Card className="border-white/5 bg-card overflow-hidden">
+                <Card className="border-border overflow-hidden shadow-sm">
                   <CardContent className="p-0">
                     <div className="p-4 pb-3">
                       <div className="flex items-start justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <div className={`h-2 w-2 rounded-full ${hood.color}`} />
-                          <h4 className="font-semibold text-white text-sm">{hood.name}</h4>
+                          <h4 className="font-semibold text-foreground text-sm">{hood.name}</h4>
                         </div>
                         <Badge variant="success" className="text-[10px] py-0">
                           {hood.safetyLabel}
@@ -148,21 +148,21 @@ export default function Safety({ tripId = "1" }: SafetyProps) {
 
                       <div className="flex flex-wrap gap-1.5 mb-3">
                         {hood.bestFor.map(tag => (
-                          <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/60">
+                          <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-muted border border-border text-muted-foreground">
                             {tag}
                           </span>
                         ))}
                       </div>
 
-                      <div className="text-xs text-white/70 leading-relaxed mb-3">
+                      <div className="text-xs text-muted-foreground leading-relaxed mb-3">
                         💡 {hood.highlight}
                       </div>
                     </div>
 
-                    <div className="bg-background/50 border-t border-white/5 px-4 py-3 flex items-center justify-between">
+                    <div className="bg-muted/30 border-t border-border px-4 py-3 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <Hotel className="h-3.5 w-3.5 text-secondary" />
-                        <span className="text-xs font-medium text-white">{hood.stayPick}</span>
+                        <span className="text-xs font-medium text-foreground">{hood.stayPick}</span>
                       </div>
                       <span className="text-xs font-bold text-primary">{hood.stayPrice}</span>
                     </div>
@@ -174,13 +174,13 @@ export default function Safety({ tripId = "1" }: SafetyProps) {
         </div>
 
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
-          <Card className="border-white/5 bg-card/50 mb-4">
+          <Card className="border-border shadow-sm mb-4">
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-1">
                 <AlertTriangle className="h-4 w-4 text-warning" />
-                <h4 className="font-semibold text-white text-sm">Areas to Be Cautious</h4>
+                <h4 className="font-semibold text-foreground text-sm">Areas to Be Cautious</h4>
               </div>
-              <p className="text-xs text-white/60 leading-relaxed">
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 Kabukicho (north Shinjuku) can be overwhelming at night — avoid with kids after 10pm. Roppongi nightlife area can be pushy with touts. Both are still safe overall, just use common sense.
               </p>
             </CardContent>
@@ -188,17 +188,17 @@ export default function Safety({ tripId = "1" }: SafetyProps) {
         </motion.div>
 
         <div>
-          <h3 className="font-display font-semibold text-white mb-3 flex items-center gap-2">
+          <h3 className="font-display font-semibold text-foreground mb-3 flex items-center gap-2">
             <Phone className="h-4 w-4 text-primary" />
             Emergency Contacts
           </h3>
           <div className="grid grid-cols-2 gap-3">
             {emergencyContacts.map(contact => (
-              <Card key={contact.label} className="bg-card/50 border-white/5">
+              <Card key={contact.label} className="border-border shadow-sm">
                 <CardContent className="p-3 flex items-center gap-3">
                   <span className="text-lg">{contact.icon}</span>
                   <div>
-                    <div className="text-xs font-medium text-white">{contact.label}</div>
+                    <div className="text-xs font-medium text-foreground">{contact.label}</div>
                     <div className="text-xs font-bold text-primary">{contact.number}</div>
                   </div>
                 </CardContent>

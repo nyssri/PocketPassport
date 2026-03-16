@@ -24,10 +24,10 @@ const popularDestinations = [
 const travelStyles = [
   { id: "adventure", label: "Adventure", icon: Mountain, color: "text-primary" },
   { id: "relaxation", label: "Relaxation", icon: Sun, color: "text-warning" },
-  { id: "culture", label: "Culture", icon: Building, color: "text-violet-400" },
+  { id: "culture", label: "Culture", icon: Building, color: "text-violet-500" },
   { id: "foodie", label: "Foodie", icon: Utensils, color: "text-secondary" },
   { id: "family", label: "Family", icon: Baby, color: "text-success" },
-  { id: "photography", label: "Photography", icon: Camera, color: "text-blue-400" },
+  { id: "photography", label: "Photography", icon: Camera, color: "text-blue-500" },
 ];
 
 const budgetOptions = [
@@ -92,30 +92,34 @@ export default function Landing() {
 
   const existingTrips = (trips as Array<{ id: number; destination: string; country: string; startDate: string; endDate: string; status: string; progressPercent: number; totalDays: number }>);
 
+  const destEmojis: Record<string, string> = { Tokyo: "🗼", Paris: "🗼", Bali: "🌴", "New York": "🗽", Barcelona: "⛪", Bangkok: "🛕" };
+
   return (
-    <div className="min-h-screen bg-background text-foreground max-w-md mx-auto relative shadow-2xl border-x border-white/5 font-sans">
+    <div className="min-h-screen bg-background text-foreground max-w-md mx-auto relative shadow-xl border-x border-border font-sans">
       <div className="relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-80 bg-gradient-to-b from-primary/10 via-primary/5 to-transparent pointer-events-none" />
-        <div className="absolute top-20 -right-20 w-40 h-40 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute top-40 -left-20 w-32 h-32 bg-secondary/10 rounded-full blur-3xl" />
+        <div className="absolute top-0 left-0 right-0 h-80 bg-gradient-to-b from-primary/8 via-primary/3 to-transparent pointer-events-none" />
+        <div className="absolute top-20 -right-20 w-40 h-40 bg-primary/8 rounded-full blur-3xl" />
+        <div className="absolute top-40 -left-20 w-32 h-32 bg-secondary/8 rounded-full blur-3xl" />
 
         <div className="relative px-6 pt-12 pb-6">
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="flex items-center gap-3 mb-8">
-              <div className="h-12 w-12 rounded-2xl bg-card border border-white/10 flex items-center justify-center shadow-lg">
-                <Compass className="h-6 w-6 text-primary" />
+            <div className="flex items-center gap-3 mb-2">
+              <div className="h-12 w-12 rounded-2xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+                <Compass className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="font-display font-bold text-xl text-white">Travel Companion</h1>
-                <p className="text-xs text-muted-foreground">Your AI-powered travel planner</p>
+                <h1 className="font-display font-bold text-xl text-foreground">PocketPassport</h1>
+                <p className="text-xs text-muted-foreground">We automate the boring. You bring the fun.</p>
               </div>
             </div>
           </motion.div>
 
+          <div className="h-6" />
+
           <AnimatePresence mode="wait">
             {step === 0 && (
               <motion.div key="step0" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                <h2 className="text-2xl font-display font-bold text-white mb-2">Where to next?</h2>
+                <h2 className="text-2xl font-display font-bold text-foreground mb-2">Where to next?</h2>
                 <p className="text-sm text-muted-foreground mb-6">Choose a destination or search for your dream trip</p>
 
                 <div className="relative mb-6">
@@ -124,7 +128,7 @@ export default function Landing() {
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
                     placeholder="City or destination..."
-                    className="w-full bg-card border border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-base"
+                    className="w-full bg-card border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 text-base shadow-sm"
                   />
                 </div>
 
@@ -136,7 +140,7 @@ export default function Landing() {
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
                         placeholder="Country..."
-                        className="w-full bg-card border border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-base"
+                        className="w-full bg-card border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 text-base shadow-sm"
                         autoFocus
                       />
                     </div>
@@ -144,7 +148,7 @@ export default function Landing() {
                 )}
 
                 <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-white/80 mb-3 flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-foreground/80 mb-3 flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-primary" /> Popular Destinations
                   </h3>
                   <div className="grid grid-cols-2 gap-3">
@@ -153,14 +157,14 @@ export default function Landing() {
                         key={dest.city}
                         whileTap={{ scale: 0.97 }}
                         onClick={() => selectPopular(dest)}
-                        className="text-left bg-card/50 hover:bg-card border border-white/5 hover:border-primary/20 rounded-2xl p-4 transition-all"
+                        className="text-left bg-card hover:bg-muted/50 border border-border hover:border-primary/30 rounded-2xl p-4 transition-all shadow-sm"
                       >
                         <span className="text-2xl mb-2 block">{dest.emoji}</span>
-                        <h4 className="font-semibold text-white text-sm">{dest.city}</h4>
+                        <h4 className="font-semibold text-foreground text-sm">{dest.city}</h4>
                         <p className="text-[11px] text-muted-foreground">{dest.country}</p>
                         <div className="flex items-center justify-between mt-2">
-                          <span className="text-[10px] text-white/50">{dest.temp}</span>
-                          <span className="text-[10px] text-primary">{dest.vibe}</span>
+                          <span className="text-[10px] text-muted-foreground">{dest.temp}</span>
+                          <span className="text-[10px] text-primary font-medium">{dest.vibe}</span>
                         </div>
                       </motion.button>
                     ))}
@@ -171,7 +175,7 @@ export default function Landing() {
 
             {step === 1 && (
               <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                <h2 className="text-2xl font-display font-bold text-white mb-2">When are you going?</h2>
+                <h2 className="text-2xl font-display font-bold text-foreground mb-2">When are you going?</h2>
                 <p className="text-sm text-muted-foreground mb-6">
                   <span className="text-primary font-medium">{destination}, {country}</span> — set your travel dates
                 </p>
@@ -185,7 +189,7 @@ export default function Landing() {
                         type="date"
                         value={startDate}
                         onChange={(e) => setStartDate(e.target.value)}
-                        className="w-full bg-card border border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 [color-scheme:dark]"
+                        className="w-full bg-card border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 shadow-sm"
                       />
                     </div>
                   </div>
@@ -198,7 +202,7 @@ export default function Landing() {
                         value={endDate}
                         onChange={(e) => setEndDate(e.target.value)}
                         min={startDate}
-                        className="w-full bg-card border border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 [color-scheme:dark]"
+                        className="w-full bg-card border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 shadow-sm"
                       />
                     </div>
                   </div>
@@ -211,7 +215,7 @@ export default function Landing() {
                     <select
                       value={travelers}
                       onChange={(e) => setTravelers(e.target.value)}
-                      className="w-full bg-card border border-white/10 rounded-2xl pl-12 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none cursor-pointer"
+                      className="w-full bg-card border border-border rounded-2xl pl-12 pr-4 py-4 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 appearance-none cursor-pointer shadow-sm"
                     >
                       <option value="1">1 traveler — Solo adventure</option>
                       <option value="2">2 travelers — Couple / Duo</option>
@@ -225,7 +229,7 @@ export default function Landing() {
 
             {step === 2 && (
               <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                <h2 className="text-2xl font-display font-bold text-white mb-2">Your travel style</h2>
+                <h2 className="text-2xl font-display font-bold text-foreground mb-2">Your travel style</h2>
                 <p className="text-sm text-muted-foreground mb-6">Pick up to 3 that match your vibe</p>
 
                 <div className="grid grid-cols-3 gap-3 mb-6">
@@ -239,11 +243,11 @@ export default function Landing() {
                         className={`flex flex-col items-center gap-2 p-4 rounded-2xl border transition-all ${
                           isSelected
                             ? "bg-primary/10 border-primary/40 ring-1 ring-primary/20"
-                            : "bg-card/50 border-white/5 hover:border-white/15"
+                            : "bg-card border-border hover:border-primary/20"
                         }`}
                       >
                         <style.icon className={`h-6 w-6 ${isSelected ? "text-primary" : style.color}`} />
-                        <span className={`text-xs font-medium ${isSelected ? "text-primary" : "text-white/70"}`}>
+                        <span className={`text-xs font-medium ${isSelected ? "text-primary" : "text-foreground/70"}`}>
                           {style.label}
                         </span>
                       </motion.button>
@@ -255,7 +259,7 @@ export default function Landing() {
 
             {step === 3 && (
               <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-                <h2 className="text-2xl font-display font-bold text-white mb-2">What's your budget?</h2>
+                <h2 className="text-2xl font-display font-bold text-foreground mb-2">What's your budget?</h2>
                 <p className="text-sm text-muted-foreground mb-6">We'll tailor recommendations accordingly</p>
 
                 <div className="space-y-3 mb-6">
@@ -269,11 +273,11 @@ export default function Landing() {
                         className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between ${
                           isSelected
                             ? "bg-primary/10 border-primary/40 ring-1 ring-primary/20"
-                            : "bg-card/50 border-white/5 hover:border-white/15"
+                            : "bg-card border-border hover:border-primary/20"
                         }`}
                       >
                         <div>
-                          <div className={`font-semibold text-sm ${isSelected ? "text-primary" : "text-white"}`}>
+                          <div className={`font-semibold text-sm ${isSelected ? "text-primary" : "text-foreground"}`}>
                             {opt.label}
                           </div>
                           <div className="text-xs text-muted-foreground mt-0.5">{opt.desc}</div>
@@ -288,29 +292,29 @@ export default function Landing() {
                   })}
                 </div>
 
-                <Card className="bg-card/50 border-white/5 mb-6">
+                <Card className="border-border mb-6 shadow-sm">
                   <CardContent className="p-4">
                     <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Trip Summary</h4>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-white/60">Destination</span>
-                        <span className="text-white font-medium">{destination}, {country}</span>
+                        <span className="text-muted-foreground">Destination</span>
+                        <span className="text-foreground font-medium">{destination}, {country}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-white/60">Dates</span>
-                        <span className="text-white font-medium">{startDate} → {endDate}</span>
+                        <span className="text-muted-foreground">Dates</span>
+                        <span className="text-foreground font-medium">{startDate} → {endDate}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-white/60">Travelers</span>
-                        <span className="text-white font-medium">{travelers}</span>
+                        <span className="text-muted-foreground">Travelers</span>
+                        <span className="text-foreground font-medium">{travelers}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-white/60">Style</span>
-                        <span className="text-white font-medium">{selectedStyles.join(", ")}</span>
+                        <span className="text-muted-foreground">Style</span>
+                        <span className="text-foreground font-medium">{selectedStyles.join(", ")}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-white/60">Budget</span>
-                        <span className="text-white font-medium capitalize">{budget}</span>
+                        <span className="text-muted-foreground">Budget</span>
+                        <span className="text-foreground font-medium capitalize">{budget}</span>
                       </div>
                     </div>
                   </CardContent>
@@ -319,13 +323,12 @@ export default function Landing() {
             )}
           </AnimatePresence>
 
-          {/* Navigation Buttons */}
           {step > 0 && step <= 3 && (
             <div className="flex gap-3 mb-8">
               <Button
                 variant="ghost"
                 onClick={() => setStep(step - 1)}
-                className="flex-1 rounded-2xl py-6 text-white/70 hover:text-white border border-white/10"
+                className="flex-1 rounded-2xl py-6 text-muted-foreground hover:text-foreground border border-border"
               >
                 Back
               </Button>
@@ -369,28 +372,26 @@ export default function Landing() {
             </motion.div>
           )}
 
-          {/* Step Indicator */}
           {(step > 0 || (destination && country)) && (
             <div className="flex items-center justify-center gap-2 mb-8">
               {[0, 1, 2, 3].map((s) => (
                 <div
                   key={s}
                   className={`h-1.5 rounded-full transition-all ${
-                    s === step ? "w-8 bg-primary" : s < step ? "w-4 bg-primary/40" : "w-4 bg-white/10"
+                    s === step ? "w-8 bg-primary" : s < step ? "w-4 bg-primary/40" : "w-4 bg-muted"
                   }`}
                 />
               ))}
             </div>
           )}
 
-          {/* Existing Trips */}
           {existingTrips.length > 0 && (
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display font-semibold text-white flex items-center gap-2">
+                <h3 className="font-display font-semibold text-foreground flex items-center gap-2">
                   <Plane className="h-4 w-4 text-primary" /> Your Trips
                 </h3>
-                <Badge className="bg-card border-white/10 text-muted-foreground text-[10px]">
+                <Badge className="bg-muted border-border text-muted-foreground text-[10px]">
                   {existingTrips.length} {existingTrips.length === 1 ? "trip" : "trips"}
                 </Badge>
               </div>
@@ -403,13 +404,13 @@ export default function Landing() {
                     onClick={() => navigate(`/trip/${trip.id}`)}
                     className="w-full text-left"
                   >
-                    <Card className="bg-card/50 border-white/5 hover:bg-card hover:border-primary/20 transition-all">
+                    <Card className="border-border hover:border-primary/30 transition-all shadow-sm">
                       <CardContent className="p-4 flex items-center gap-4">
                         <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center text-xl shrink-0">
-                          {trip.destination === "Tokyo" ? "🗼" : trip.destination === "Paris" ? "🗼" : "✈️"}
+                          {destEmojis[trip.destination] || "✈️"}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h4 className="font-semibold text-white text-sm">{trip.destination} Adventure</h4>
+                          <h4 className="font-semibold text-foreground text-sm">{trip.destination} Adventure</h4>
                           <p className="text-xs text-muted-foreground">{trip.country} · {trip.totalDays} days</p>
                           <div className="flex items-center gap-2 mt-1.5">
                             <div className="h-1.5 flex-1 bg-muted rounded-full overflow-hidden">

@@ -51,9 +51,9 @@ export default function Currency({ tripId = "1" }: { tripId?: string }) {
     <AppLayout tripId={tripId}>
       <div className="p-6 space-y-8 pb-32">
         <div>
-          <h2 className="text-2xl font-display font-bold text-white mb-2">Currency Converter</h2>
+          <h2 className="text-2xl font-display font-bold text-foreground mb-2">Currency Converter</h2>
           <div className="flex gap-2">
-            <span className="text-xs bg-success/20 text-success px-2 py-1 rounded-md font-medium border border-success/30 flex items-center gap-1">
+            <span className="text-xs bg-success/10 text-success px-2 py-1 rounded-md font-medium border border-success/30 flex items-center gap-1">
               <TrendingDown className="h-3 w-3" /> Live Rate: 1 {baseCurrency} = {rate} {targetCurrency}
             </span>
             <span className="text-xs text-muted-foreground flex items-center px-2">Updated just now</span>
@@ -61,14 +61,14 @@ export default function Currency({ tripId = "1" }: { tripId?: string }) {
         </div>
 
         <div className="relative">
-          <Card className="bg-card border-white/10 rounded-3xl z-10 relative">
+          <Card className="border-border rounded-3xl z-10 relative shadow-sm">
             <CardContent className="p-6">
               <div className="flex justify-between items-center mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-full bg-background flex items-center justify-center font-bold text-sm border border-white/5">
+                  <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center font-bold text-sm border border-border">
                     {baseSymbol}
                   </div>
-                  <span className="text-white font-medium text-sm">
+                  <span className="text-foreground font-medium text-sm">
                     {baseCurrency} – {isReversed ? "Japanese Yen" : "US Dollar"}
                   </span>
                 </div>
@@ -78,7 +78,7 @@ export default function Currency({ tripId = "1" }: { tripId?: string }) {
                 type="number"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="bg-transparent text-4xl sm:text-5xl font-display font-bold text-white w-full focus:outline-none"
+                className="bg-transparent text-4xl sm:text-5xl font-display font-bold text-foreground w-full focus:outline-none"
                 placeholder="0"
               />
             </CardContent>
@@ -94,14 +94,14 @@ export default function Currency({ tripId = "1" }: { tripId?: string }) {
             </Button>
           </div>
 
-          <Card className="bg-card/50 border-white/5 rounded-3xl mt-[-10px] pt-4 z-0 relative">
+          <Card className="bg-muted/30 border-border rounded-3xl mt-[-10px] pt-4 z-0 relative shadow-sm">
             <CardContent className="p-6 pt-8">
               <div className="flex justify-between items-center mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-full bg-background flex items-center justify-center font-bold text-sm border border-white/5">
+                  <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center font-bold text-sm border border-border">
                     {targetSymbol}
                   </div>
-                  <span className="text-white font-medium text-sm">
+                  <span className="text-foreground font-medium text-sm">
                     {targetCurrency} – {isReversed ? "US Dollar" : "Japanese Yen"}
                   </span>
                 </div>
@@ -116,7 +116,7 @@ export default function Currency({ tripId = "1" }: { tripId?: string }) {
 
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <h3 className="font-semibold text-white">Quick Favorites</h3>
+            <h3 className="font-semibold text-foreground">Quick Favorites</h3>
             <Star className="h-4 w-4 text-primary" />
           </div>
           <div className="grid grid-cols-3 gap-3">
@@ -126,7 +126,7 @@ export default function Currency({ tripId = "1" }: { tripId?: string }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-card rounded-2xl p-3 border border-white/5 flex flex-col gap-2 hover:bg-white/5 cursor-pointer transition-colors"
+                className="bg-card rounded-2xl p-3 border border-border flex flex-col gap-2 hover:bg-muted/50 cursor-pointer transition-colors shadow-sm"
                 onClick={() => {
                   if (isReversed) handleSwap();
                   setAmount(fav.usd.toString());
@@ -137,7 +137,7 @@ export default function Currency({ tripId = "1" }: { tripId?: string }) {
                   <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">{fav.label}</span>
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-white">${fav.usd}</div>
+                  <div className="text-sm font-bold text-foreground">${fav.usd}</div>
                   <div className="text-xs font-bold text-primary">¥{fav.jpy.toLocaleString()}</div>
                 </div>
               </motion.div>
@@ -147,24 +147,24 @@ export default function Currency({ tripId = "1" }: { tripId?: string }) {
 
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-white">Recent Conversions</h3>
-            <span className="text-xs text-muted-foreground cursor-pointer hover:text-white">View all</span>
+            <h3 className="font-semibold text-foreground">Recent Conversions</h3>
+            <span className="text-xs text-muted-foreground cursor-pointer hover:text-foreground">View all</span>
           </div>
           <div className="space-y-3">
             {recents.map((item, i) => (
-              <Card key={i} className="bg-card/50 border-white/5">
+              <Card key={i} className="border-border shadow-sm">
                 <CardContent className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-full bg-background border border-white/5 flex items-center justify-center">
+                    <div className="h-10 w-10 rounded-full bg-muted border border-border flex items-center justify-center">
                       <item.icon className="h-4 w-4 text-secondary" />
                     </div>
                     <div>
-                      <div className="font-medium text-white text-sm">{item.desc}</div>
+                      <div className="font-medium text-foreground text-sm">{item.desc}</div>
                       <div className="text-xs text-muted-foreground">{item.time}</div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold text-white text-sm">${item.usd.toFixed(2)}</div>
+                    <div className="font-bold text-foreground text-sm">${item.usd.toFixed(2)}</div>
                     <div className="text-xs font-medium text-primary">¥{item.jpy.toLocaleString()}</div>
                   </div>
                 </CardContent>

@@ -20,7 +20,7 @@ export default function ShareModal({ isOpen, onClose, tripName }: ShareModalProp
   const [copied, setCopied] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
   const [showInviteSent, setShowInviteSent] = useState(false);
-  const shareLink = "https://travelcompanion.app/trip/tokyo-adventure/join/a8f3k2";
+  const shareLink = "https://pocketpassport.app/trip/tokyo-adventure/join/a8f3k2";
 
   const handleCopy = () => {
     navigator.clipboard.writeText(shareLink).catch(() => {});
@@ -43,7 +43,7 @@ export default function ShareModal({ isOpen, onClose, tripName }: ShareModalProp
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+            className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50"
             onClick={onClose}
           />
           <motion.div
@@ -53,14 +53,14 @@ export default function ShareModal({ isOpen, onClose, tripName }: ShareModalProp
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className="fixed bottom-0 left-0 right-0 z-50 max-h-[85vh] overflow-y-auto"
           >
-            <div className="bg-card border-t border-white/10 rounded-t-3xl p-6 pb-10">
+            <div className="bg-card border-t border-border rounded-t-3xl p-6 pb-10 shadow-xl">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="text-lg font-display font-bold text-white">Share Trip</h3>
+                  <h3 className="text-lg font-display font-bold text-foreground">Share Trip</h3>
                   <p className="text-xs text-muted-foreground mt-0.5">{tripName}</p>
                 </div>
                 <button onClick={onClose} className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
-                  <X className="h-4 w-4 text-white/70" />
+                  <X className="h-4 w-4 text-muted-foreground" />
                 </button>
               </div>
 
@@ -77,7 +77,7 @@ export default function ShareModal({ isOpen, onClose, tripName }: ShareModalProp
                       onChange={(e) => setInviteEmail(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleInvite()}
                       placeholder="friend@email.com"
-                      className="w-full bg-background border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+                      className="w-full bg-background border border-border rounded-xl pl-10 pr-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                     />
                   </div>
                   <Button onClick={handleInvite} className="rounded-xl px-4 shrink-0">
@@ -102,9 +102,9 @@ export default function ShareModal({ isOpen, onClose, tripName }: ShareModalProp
                 <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2 block">
                   Share Link
                 </label>
-                <Card className="bg-background border-white/10 p-3 flex items-center gap-3">
+                <Card className="bg-muted/30 border-border p-3 flex items-center gap-3">
                   <Link2 className="h-4 w-4 text-primary shrink-0" />
-                  <span className="text-xs text-white/70 truncate flex-1 font-mono">{shareLink}</span>
+                  <span className="text-xs text-muted-foreground truncate flex-1 font-mono">{shareLink}</span>
                   <Button
                     size="sm"
                     variant="ghost"
@@ -126,18 +126,18 @@ export default function ShareModal({ isOpen, onClose, tripName }: ShareModalProp
                 </div>
                 <div className="space-y-2">
                   {collaborators.map((person) => (
-                    <div key={person.email} className="flex items-center gap-3 p-3 rounded-xl bg-background/50 border border-white/5">
+                    <div key={person.email} className="flex items-center gap-3 p-3 rounded-xl bg-muted/30 border border-border">
                       <div className={`h-9 w-9 rounded-full ${person.color} flex items-center justify-center text-white text-sm font-bold`}>
                         {person.avatar}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-sm font-medium text-white">{person.name}</div>
+                        <div className="text-sm font-medium text-foreground">{person.name}</div>
                         <div className="text-[11px] text-muted-foreground truncate">{person.email}</div>
                       </div>
                       <span className={`text-[10px] font-medium uppercase tracking-wider px-2 py-1 rounded-md ${
                         person.role === "Owner" ? "bg-primary/10 text-primary" :
                         person.role === "Editor" ? "bg-success/10 text-success" :
-                        "bg-white/5 text-muted-foreground"
+                        "bg-muted text-muted-foreground"
                       }`}>
                         {person.role}
                       </span>

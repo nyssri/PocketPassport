@@ -54,13 +54,15 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 
 ### `artifacts/travel-companion` (`@workspace/travel-companion`)
 
-React + Vite frontend for the Travel Companion app. Mobile-first dark theme design (375px base).
+React + Vite frontend for the PocketPassport app. Mobile-first light theme design (375px base).
+Tagline: "We automate the boring. You bring the fun."
 
-**Design tokens:**
-- Background: `#0a0a1a`, Cards: `#1a1a2e`, Secondary cards: `#2a2a3e`
-- Primary accent: `#ff6347` (tomato red), Secondary: `#ffa191` (salmon)
-- Success: `#4ade80` (green), Warning: `#fbbf24` (amber)
-- Fonts: Roboto + Noto Sans
+**Design tokens (light mode):**
+- Background: `#f5f6f8`, Cards: `#ffffff`, Muted: `#e9eaee`, Border: `#e0e2e7`
+- Foreground: `#1e2230`, Muted foreground: `#6b7085`
+- Primary accent: `#ff4f38` (coral-red), Secondary: `#ff8a78` (salmon)
+- Success: `#2ba86a` (green), Warning: `#f59e0b` (amber)
+- Fonts: Outfit (display) + DM Sans (body)
 
 **7 Screens (trip-aware routing):**
 1. **Landing** (`/`) — Trip planning wizard: destination search, popular destinations grid, date/travelers selection, travel style picker (6 styles, pick up to 3), budget selector, trip summary. Also shows "Your Trips" list with existing trip cards and progress bars.
@@ -127,6 +129,6 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 
 ## Demo Data
 
-The database is seeded with a "Tokyo Adventure" trip (Mar 15-22, 2025) including:
-- 7 activities across multiple days (Tsukiji Market, TeamLab Borderless, Shibuya Night Walk, etc.)
-- 12 documents across categories (visa, insurance, vaccination, booking, other)
+The database is seeded with two trips:
+1. **Tokyo Adventure** (Mar 15-22, 2025) — 7 activities, 12 documents across visa/insurance/vaccination/booking/other
+2. **Bali Adventure** (May 1-10, 2025) — 6 activities (Monkey Forest, Rice Terraces, Uluwatu, Seminyak, Mt. Batur, Tirta Empul), 11 documents including VOA, vaccinations (typhoid, rabies), scooter rental, IDP

@@ -95,15 +95,15 @@ export default function Documents({ tripId = "1" }: { tripId?: string }) {
     <AppLayout tripId={tripId}>
       <div className="p-6 pb-32">
         <div className="mb-8">
-          <h2 className="text-2xl font-display font-bold text-white mb-1">Pre-Trip Checklist</h2>
+          <h2 className="text-2xl font-display font-bold text-foreground mb-1">Pre-Trip Checklist</h2>
           <p className="text-sm text-muted-foreground">Tokyo Adventure · Departs Mar 22</p>
         </div>
 
-        <Card className="border-white/5 bg-card shadow-xl mb-8 relative overflow-hidden">
+        <Card className="border-border shadow-sm mb-8 relative overflow-hidden">
           <div className="absolute right-0 top-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10" />
           <CardContent className="p-6 relative z-10">
             <div className="flex justify-between items-end mb-4">
-              <span className="font-semibold text-white text-lg">Overall Preparation</span>
+              <span className="font-semibold text-foreground text-lg">Overall Preparation</span>
               <span className="text-primary font-bold text-xl">{progressPercent}%</span>
             </div>
             <div className="h-2.5 w-full bg-muted rounded-full overflow-hidden mb-3">
@@ -120,13 +120,13 @@ export default function Documents({ tripId = "1" }: { tripId?: string }) {
           </CardContent>
         </Card>
 
-        <div className="mb-8 bg-[#1a1a2e] border border-secondary/20 rounded-2xl p-4 flex gap-4 items-start">
+        <div className="mb-8 bg-secondary/5 border border-secondary/20 rounded-2xl p-4 flex gap-4 items-start">
           <div className="mt-0.5 bg-secondary/10 p-2 rounded-full">
             <AlertCircle className="h-5 w-5 text-secondary" />
           </div>
           <div>
-            <h4 className="font-medium text-white text-sm mb-1">Weather Alert: Cold Evenings</h4>
-            <p className="text-xs text-white/70 leading-relaxed">Temperatures drop to 8°C at night. Added "Light jacket" and "Scarf" to your packing list.</p>
+            <h4 className="font-medium text-foreground text-sm mb-1">Weather Alert: Cold Evenings</h4>
+            <p className="text-xs text-muted-foreground leading-relaxed">Temperatures drop to 8°C at night. Added "Light jacket" and "Scarf" to your packing list.</p>
           </div>
         </div>
 
@@ -138,16 +138,16 @@ export default function Documents({ tripId = "1" }: { tripId?: string }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 * groupIndex }}
             >
-              <Card className="border-white/5 bg-card/50 overflow-hidden">
-                <div className="bg-card px-5 py-4 border-b border-white/5 flex items-center gap-3">
+              <Card className="border-border overflow-hidden shadow-sm">
+                <div className="bg-muted/30 px-5 py-4 border-b border-border flex items-center gap-3">
                   {getCategoryIcon(category)}
-                  <h3 className="font-semibold text-white text-base">{categoryLabels[category] || category}</h3>
+                  <h3 className="font-semibold text-foreground text-base">{categoryLabels[category] || category}</h3>
                 </div>
-                <div className="p-2 divide-y divide-white/5">
+                <div className="p-2 divide-y divide-border">
                   {items.map((item) => (
                     <div
                       key={item.id}
-                      className="p-3 flex items-center gap-4 hover:bg-white/5 transition-colors rounded-xl cursor-pointer"
+                      className="p-3 flex items-center gap-4 hover:bg-muted/30 transition-colors rounded-xl cursor-pointer"
                       onClick={() => toggleDoc(item)}
                     >
                       <Checkbox
@@ -155,12 +155,12 @@ export default function Documents({ tripId = "1" }: { tripId?: string }) {
                         onCheckedChange={(e) => {
                           e.preventDefault();
                         }}
-                        className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary pointer-events-none"
+                        className="border-border data-[state=checked]:bg-primary data-[state=checked]:border-primary pointer-events-none"
                       />
                       <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <span className={cn(
                           "text-sm font-medium transition-colors",
-                          item.completed ? "text-white/50 line-through" : "text-white"
+                          item.completed ? "text-muted-foreground line-through" : "text-foreground"
                         )}>
                           {item.title}
                         </span>

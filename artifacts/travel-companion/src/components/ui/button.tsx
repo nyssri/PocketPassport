@@ -14,7 +14,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       outline: "border-2 border-primary/50 text-primary hover:bg-primary/10",
       ghost: "hover:bg-muted text-foreground",
       link: "text-primary underline-offset-4 hover:underline",
-      glass: "bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20",
+      glass: "bg-card/80 backdrop-blur-sm border border-border text-foreground hover:bg-muted/50",
     };
 
     const sizes = {
