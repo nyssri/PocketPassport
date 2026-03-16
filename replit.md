@@ -12,6 +12,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **TypeScript version**: 5.9
 - **API framework**: Express 5
 - **Database**: PostgreSQL + Drizzle ORM
+- **Frontend**: React + Vite + TailwindCSS + Framer Motion
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
@@ -21,7 +22,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   └── travel-companion/   # React + Vite travel companion app (dark theme, mobile-first)
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
@@ -50,17 +52,41 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 
 ## Packages
 
+### `artifacts/travel-companion` (`@workspace/travel-companion`)
+
+React + Vite frontend for the Travel Companion app. Mobile-first dark theme design (375px base).
+
+**Design tokens:**
+- Background: `#0a0a1a`, Cards: `#1a1a2e`, Secondary cards: `#2a2a3e`
+- Primary accent: `#ff6347` (tomato red), Secondary: `#ffa191` (salmon)
+- Success: `#4ade80` (green), Warning: `#fbbf24` (amber)
+- Fonts: Roboto + Noto Sans
+
+**5 Screens:**
+1. **Dashboard** (`/`) — Trip hero card, progress bar, weather widget, quick actions, upcoming activities timeline
+2. **AI Chat** (`/chat`) — Real-time chat with keyword-matching AI assistant via POST `/api/chat`
+3. **Documents** (`/documents`) — Pre-trip checklist fetched from DB, toggleable checkboxes via PATCH API
+4. **Currency** (`/currency`) — Currency converter using GET `/api/currency/convert`, swap direction, quick favorites
+5. **Magazine** (`/magazine`) — Auto-generated travel magazine preview with AI-generated cover images
+
+**Key dependencies:** React Query (via `@workspace/api-client-react`), Framer Motion, Wouter, Lucide icons, clsx, tailwind-merge, date-fns
+
 ### `artifacts/api-server` (`@workspace/api-server`)
 
 Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` for request and response validation and `@workspace/db` for persistence.
 
 - Entry: `src/index.ts` — reads `PORT`, starts Express
 - App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
-- Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
+- Routes: `src/routes/index.ts` mounts sub-routers
+  - `trips.ts` — GET `/api/trips`, GET `/api/trips/:id`
+  - `activities.ts` — GET `/api/trips/:tripId/activities`
+  - `documents.ts` — GET/POST `/api/trips/:tripId/documents`, PATCH `/api/trips/:tripId/documents/:documentId`
+  - `currency.ts` — GET `/api/currency/convert`, GET `/api/currency/rates` (hardcoded exchange rates)
+  - `chat.ts` — POST `/api/chat` (keyword-matching AI responses)
+  - `health.ts` — GET `/api/health`
 - Depends on: `@workspace/db`, `@workspace/api-zod`
 - `pnpm --filter @workspace/api-server run dev` — run the dev server
 - `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
-- Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
 
 ### `lib/db` (`@workspace/db`)
 
@@ -68,7 +94,7 @@ Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client insta
 
 - `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
 - `src/schema/index.ts` — barrel re-export of all models
-- `src/schema/<modelname>.ts` — table definitions with `drizzle-zod` insert schemas (no models definitions exist right now)
+- Tables: `trips`, `activities`, `documents` (with enums for status, category, etc.)
 - `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
 - Exports: `.` (pool, db, schema), `./schema` (schema only)
 
@@ -85,12 +111,20 @@ Run codegen: `pnpm --filter @workspace/api-spec run codegen`
 
 ### `lib/api-zod` (`@workspace/api-zod`)
 
-Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used by `api-server` for response validation.
+Generated Zod schemas from the OpenAPI spec. Used by `api-server` for response validation.
 
 ### `lib/api-client-react` (`@workspace/api-client-react`)
 
-Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
+Generated React Query hooks and fetch client from the OpenAPI spec. Used by `travel-companion` frontend.
 
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+- `seed` — Seeds the database with demo data (Tokyo Adventure trip, activities, documents)
+
+## Demo Data
+
+The database is seeded with a "Tokyo Adventure" trip (Mar 15-22, 2025) including:
+- 7 activities across multiple days (Tsukiji Market, TeamLab Borderless, Shibuya Night Walk, etc.)
+- 12 documents across categories (visa, insurance, vaccination, booking, other)

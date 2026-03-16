@@ -1,22 +1,30 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Travel Companion API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: trips
+    description: Trip management
+  - name: activities
+    description: Trip activities
+  - name: documents
+    description: Document checklist
+  - name: currency
+    description: Currency conversion
+  - name: chat
+    description: AI travel assistant
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +32,234 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /trips:
+    get:
+      operationId: getTrips
+      tags: [trips]
+      summary: Get all trips
+      responses:
+        "200":
+          description: List of trips
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Trip"
+    post:
+      operationId: createTrip
+      tags: [trips]
+      summary: Create a new trip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTripInput"
+      responses:
+        "201":
+          description: Trip created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Trip"
+  /trips/{tripId}:
+    get:
+      operationId: getTrip
+      tags: [trips]
+      summary: Get a specific trip
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Trip details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Trip"
+  /trips/{tripId}/activities:
+    get:
+      operationId: getTripActivities
+      tags: [activities]
+      summary: Get activities for a trip
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of activities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Activity"
+    post:
+      operationId: createActivity
+      tags: [activities]
+      summary: Create an activity
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateActivityInput"
+      responses:
+        "201":
+          description: Activity created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Activity"
+  /trips/{tripId}/documents:
+    get:
+      operationId: getTripDocuments
+      tags: [documents]
+      summary: Get document checklist for a trip
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Document"
+    post:
+      operationId: createDocument
+      tags: [documents]
+      summary: Add a document to checklist
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDocumentInput"
+      responses:
+        "201":
+          description: Document created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+  /trips/{tripId}/documents/{documentId}:
+    patch:
+      operationId: updateDocument
+      tags: [documents]
+      summary: Update a document status
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: documentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDocumentInput"
+      responses:
+        "200":
+          description: Document updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+  /currency/convert:
+    get:
+      operationId: convertCurrency
+      tags: [currency]
+      summary: Convert currency
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: amount
+          in: query
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Conversion result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrencyConversion"
+  /currency/rates:
+    get:
+      operationId: getCurrencyRates
+      tags: [currency]
+      summary: Get exchange rates
+      parameters:
+        - name: base
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Exchange rates
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExchangeRates"
+  /chat:
+    post:
+      operationId: sendChatMessage
+      tags: [chat]
+      summary: Send a message to AI travel assistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatMessageInput"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +269,239 @@ components:
           type: string
       required:
         - status
-
+    Trip:
+      type: object
+      properties:
+        id:
+          type: integer
+        destination:
+          type: string
+        country:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        imageUrl:
+          type: string
+        totalDays:
+          type: integer
+        currentDay:
+          type: integer
+        progressPercent:
+          type: number
+        photoCount:
+          type: integer
+        weather:
+          $ref: "#/components/schemas/Weather"
+        status:
+          type: string
+          enum: [planning, active, completed]
+      required:
+        - id
+        - destination
+        - country
+        - startDate
+        - endDate
+        - totalDays
+        - status
+    CreateTripInput:
+      type: object
+      properties:
+        destination:
+          type: string
+        country:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        imageUrl:
+          type: string
+      required:
+        - destination
+        - country
+        - startDate
+        - endDate
+    Weather:
+      type: object
+      properties:
+        condition:
+          type: string
+        temperature:
+          type: number
+        feelsLike:
+          type: number
+        humidity:
+          type: number
+        icon:
+          type: string
+      required:
+        - condition
+        - temperature
+        - humidity
+    Activity:
+      type: object
+      properties:
+        id:
+          type: integer
+        tripId:
+          type: integer
+        title:
+          type: string
+        date:
+          type: string
+        startTime:
+          type: string
+        endTime:
+          type: string
+        location:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [upcoming, active, completed]
+        dayNumber:
+          type: integer
+      required:
+        - id
+        - tripId
+        - title
+        - date
+        - startTime
+        - endTime
+        - status
+    CreateActivityInput:
+      type: object
+      properties:
+        title:
+          type: string
+        date:
+          type: string
+        startTime:
+          type: string
+        endTime:
+          type: string
+        location:
+          type: string
+        description:
+          type: string
+      required:
+        - title
+        - date
+        - startTime
+        - endTime
+    Document:
+      type: object
+      properties:
+        id:
+          type: integer
+        tripId:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+          enum: [visa, vaccination, insurance, booking, other]
+        completed:
+          type: boolean
+        statusLabel:
+          type: string
+        statusType:
+          type: string
+          enum: [success, warning, info, neutral]
+      required:
+        - id
+        - tripId
+        - title
+        - category
+        - completed
+    CreateDocumentInput:
+      type: object
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+          enum: [visa, vaccination, insurance, booking, other]
+        statusLabel:
+          type: string
+        statusType:
+          type: string
+          enum: [success, warning, info, neutral]
+      required:
+        - title
+        - category
+    UpdateDocumentInput:
+      type: object
+      properties:
+        completed:
+          type: boolean
+        statusLabel:
+          type: string
+        statusType:
+          type: string
+          enum: [success, warning, info, neutral]
+    CurrencyConversion:
+      type: object
+      properties:
+        from:
+          type: string
+        to:
+          type: string
+        amount:
+          type: number
+        result:
+          type: number
+        rate:
+          type: number
+        updatedAt:
+          type: string
+      required:
+        - from
+        - to
+        - amount
+        - result
+        - rate
+        - updatedAt
+    ExchangeRates:
+      type: object
+      properties:
+        base:
+          type: string
+        rates:
+          type: object
+          additionalProperties:
+            type: number
+        updatedAt:
+          type: string
+      required:
+        - base
+        - rates
+        - updatedAt
+    ChatMessageInput:
+      type: object
+      properties:
+        message:
+          type: string
+        tripId:
+          type: integer
+        context:
+          type: string
+      required:
+        - message
+    ChatResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        suggestions:
+          type: array
+          items:
+            type: string
+        timestamp:
+          type: string
+      required:
+        - message
+        - timestamp

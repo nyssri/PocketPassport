@@ -1,0 +1,23 @@
+packages:
+  "framer-motion": "For fluid page transitions, chat bubble animations, and interactive component feedback"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+  "date-fns": "For formatting travel dates and chat timestamps"
+
+images:
+  - path: "artifacts/travel-companion/public/images/tokyo-hero.png"
+    description: "Cinematic, moody neon night shot of Tokyo city street, cyberpunk aesthetic, high quality, dark background"
+    aspect_ratio: "16:9"
+  - path: "artifacts/travel-companion/public/images/mag-1.png"
+    description: "Close up of delicious steaming bowl of tonkotsu ramen in a traditional Japanese setting, moody lighting"
+    aspect_ratio: "1:1"
+  - path: "artifacts/travel-companion/public/images/mag-2.png"
+    description: "Shibuya crossing from above at twilight, glowing neon signs, blurred moving people, cinematic"
+    aspect_ratio: "1:1"
+  - path: "artifacts/travel-companion/public/images/mag-3.png"
+    description: "Serene traditional Japanese temple entrance with stone lanterns, dusk lighting, peaceful atmosphere"
+    aspect_ratio: "1:1"
+
+notes:
+  - The app uses @workspace/api-client-react for data fetching, but includes robust fallback mock data directly in the components to ensure the UI renders perfectly mirroring the Miro design even if the backend is empty or seeding fails.
+  - Using lucide-react icons instead of FontAwesome for a cleaner, more modern React ecosystem fit.

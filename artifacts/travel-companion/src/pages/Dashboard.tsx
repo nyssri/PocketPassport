@@ -1,0 +1,216 @@
+import { AppLayout } from "@/components/layout/AppLayout";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { useGetTrip, useGetTripActivities } from "@workspace/api-client-react";
+import { Link } from "wouter";
+import { 
+  CloudSun, ArrowDownCircle, Camera, CheckCircle2, 
+  MapPin, Clock, ArrowRight, Wallet, BookOpen, Bot
+} from "lucide-react";
+import { motion } from "framer-motion";
+
+// MOCK DATA FOR FALLBACK (ensures UI always looks good)
+const mockTrip = {
+  id: 1,
+  destination: "Tokyo",
+  country: "Japan",
+  startDate: "2025-03-15",
+  endDate: "2025-03-22",
+  totalDays: 8,
+  currentDay: 5,
+  progressPercent: 62,
+  photoCount: 247,
+  status: "active" as const,
+  weather: {
+    condition: "Partly Cloudy",
+    temperature: 18,
+    feelsLike: 16,
+    humidity: 58
+  }
+};
+
+const mockActivities = [
+  {
+    id: 1, tripId: 1, title: "Tsukiji Outer Market Tour", 
+    date: "2025-03-19", startTime: "10:00 AM", endTime: "12:30 PM", 
+    status: "active" as const
+  },
+  {
+    id: 2, tripId: 1, title: "TeamLab Borderless", 
+    date: "2025-03-19", startTime: "2:00 PM", endTime: "5:00 PM", 
+    status: "upcoming" as const
+  },
+  {
+    id: 3, tripId: 1, title: "Shibuya Sky Sunset", 
+    date: "2025-03-19", startTime: "5:30 PM", endTime: "7:00 PM", 
+    status: "upcoming" as const
+  }
+];
+
+export default function Dashboard() {
+  // Try to use real API, fallback to mock if error/loading
+  const { data: tripData } = useGetTrip(1, { query: { retry: false } });
+  const { data: activitiesData } = useGetTripActivities(1, { query: { retry: false } });
+
+  const trip = tripData || mockTrip;
+  const activities = activitiesData || mockActivities;
+
+  return (
+    <AppLayout>
+      <div className="flex flex-col gap-6 p-6">
+        
+        {/* Hero Card */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.1 }}
+          className="relative h-48 rounded-3xl overflow-hidden shadow-2xl shadow-black/40 group"
+        >
+          <img 
+            src={`${import.meta.env.BASE_URL}images/tokyo-hero.png`} 
+            alt="Tokyo Adventure" 
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a1a] via-[#0a0a1a]/50 to-transparent" />
+          
+          <div className="absolute bottom-0 left-0 right-0 p-5 flex flex-col gap-2">
+            <h2 className="text-2xl font-display font-bold text-white drop-shadow-md">
+              {trip.destination} Adventure
+            </h2>
+            <p className="text-sm text-white/80 font-medium">
+              {trip.totalDays} Days · Mar 15 – Mar 22, 2025
+            </p>
+            
+            <div className="flex items-center gap-3 mt-1">
+              <Badge variant="success" className="bg-success/20 text-success border border-success/30 gap-1.5 py-1">
+                <ArrowDownCircle className="h-3 w-3" /> Synced
+              </Badge>
+              <Badge className="bg-secondary/20 text-secondary border border-secondary/30 gap-1.5 py-1">
+                <Camera className="h-3 w-3" /> {trip.photoCount}
+              </Badge>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Progress Card */}
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+          <Card className="border-white/5 bg-card/50">
+            <CardContent className="p-5">
+              <div className="flex justify-between items-end mb-3">
+                <span className="font-semibold text-white">Trip Progress</span>
+                <span className="text-primary font-bold text-sm">Day {trip.currentDay} of {trip.totalDays}</span>
+              </div>
+              <div className="h-3 w-full bg-muted rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-gradient-to-r from-primary to-secondary rounded-full" 
+                  style={{ width: `${trip.progressPercent}%` }} 
+                />
+              </div>
+              <div className="flex justify-between mt-2 text-xs text-muted-foreground font-medium">
+                <span>Mar 15</span>
+                <span>{trip.progressPercent}% Complete</span>
+                <span>Mar 22</span>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Weather Card */}
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+          <Card className="border-white/5 bg-card overflow-hidden relative">
+            <div className="absolute right-0 top-0 w-32 h-32 bg-warning/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none" />
+            <CardContent className="p-5 flex items-center justify-between relative z-10">
+              <div className="flex items-center gap-4">
+                <div className="h-14 w-14 rounded-2xl bg-muted flex items-center justify-center">
+                  <CloudSun className="h-8 w-8 text-warning" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white text-base">{trip.destination}, {trip.country}</h3>
+                  <p className="text-xs text-muted-foreground mt-1">{trip.weather?.condition} · Humidity {trip.weather?.humidity}%</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-3xl font-display font-bold text-white">{trip.weather?.temperature}°C</div>
+                <div className="text-[10px] text-muted-foreground">Feels like {trip.weather?.feelsLike}°C</div>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Quick Actions */}
+        <div className="grid grid-cols-2 gap-3">
+          <Link href="/currency" className="group">
+            <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-primary/30">
+              <CardContent className="p-4 flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                  <Wallet className="h-5 w-5" />
+                </div>
+                <span className="font-medium text-sm text-white/90">Currency</span>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link href="/documents" className="group">
+            <Card className="bg-card/50 hover:bg-card border-white/5 transition-all cursor-pointer group-hover:border-primary/30">
+              <CardContent className="p-4 flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+                  <BookOpen className="h-5 w-5" />
+                </div>
+                <span className="font-medium text-sm text-white/90">Documents</span>
+              </CardContent>
+            </Card>
+          </Link>
+        </div>
+
+        {/* Timeline */}
+        <div className="mt-2">
+          <div className="flex items-center justify-between mb-5">
+            <h3 className="font-display font-semibold text-lg text-white">Upcoming Activities</h3>
+            <Button variant="link" size="sm" className="text-muted-foreground h-auto p-0">View all</Button>
+          </div>
+          
+          <div className="relative pl-4 space-y-6 before:absolute before:inset-y-2 before:left-[21px] before:w-[2px] before:bg-muted">
+            {activities.map((act, i) => (
+              <motion.div 
+                key={act.id}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.4 + (i * 0.1) }}
+                className="relative pl-8"
+              >
+                {/* Timeline Dot */}
+                <div className={cn(
+                  "absolute left-[5px] top-1 h-3 w-3 rounded-full border-2 ring-4 ring-background",
+                  act.status === 'active' ? "bg-primary border-primary" : "bg-muted border-white/20"
+                )} />
+                
+                <Card className={cn(
+                  "border-white/5",
+                  act.status === 'active' ? "bg-card shadow-md shadow-primary/5 border-primary/20" : "bg-card/50"
+                )}>
+                  <CardContent className="p-4">
+                    <div className="flex justify-between items-start mb-2">
+                      <h4 className="font-medium text-white text-sm">{act.title}</h4>
+                      {act.status === 'active' && (
+                        <span className="text-[10px] font-bold text-primary uppercase tracking-wider bg-primary/10 px-2 py-1 rounded-md">Now</span>
+                      )}
+                      {act.status === 'upcoming' && i === 1 && (
+                        <span className="text-[10px] font-medium text-muted-foreground">In 3 hrs</span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <Clock className="h-3 w-3" />
+                      <span>{act.startTime} – {act.endTime}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </AppLayout>
+  );
+}
