@@ -12,6 +12,9 @@ interface AppLayoutProps {
 export function AppLayout({ children, tripId }: AppLayoutProps) {
   const [location] = useLocation();
 
+  const isOnDashboard = location === `/trip/${tripId}`;
+  const backHref = isOnDashboard ? "/" : `/trip/${tripId}`;
+
   const navItems = [
     { icon: Compass, label: "Dashboard", path: `/trip/${tripId}` },
     { icon: Search, label: "Assistant", path: `/trip/${tripId}/chat` },
@@ -23,7 +26,7 @@ export function AppLayout({ children, tripId }: AppLayoutProps) {
     <div className="min-h-screen bg-background text-foreground max-w-md mx-auto relative shadow-xl overflow-hidden flex flex-col font-sans border-x border-border">
       <header className="px-6 py-5 flex items-center justify-between z-10 sticky top-0 bg-background/90 backdrop-blur-xl border-b border-border">
         <div className="flex items-center gap-3">
-          <Link href="/" className="h-10 w-10 rounded-xl bg-card border border-border flex items-center justify-center shadow-sm hover:bg-muted transition-colors">
+          <Link href={backHref} className="h-10 w-10 rounded-xl bg-card border border-border flex items-center justify-center shadow-sm hover:bg-muted transition-colors">
             <ArrowLeft className="h-5 w-5 text-primary" />
           </Link>
           <h1 className="font-display font-bold text-lg text-foreground">PocketPassport</h1>
